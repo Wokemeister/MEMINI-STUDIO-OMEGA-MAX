@@ -1,22 +1,13 @@
-# Wearline SpaceShip
+# Wearline SpaceShip (v3 — Command Edition)
 
-En modern, fristående webbapp för underhålls- och statusuppföljning — redo att publiceras direkt på **GitHub Pages**.
+En modern, fristående webbapp för underhålls- och statusuppföljning med din egen rymdskeppsbild (`WearlineSpacesship_2.jpg`) som bakgrund — redo för **GitHub Pages**.
 
-## Funktioner
-- **Datahantering:** Exportera/importera JSON-backup, exportera CSV, sök, filtrera, sortera, redigera, duplicera, ta bort och **Ångra**.
-- **Överblick & KPI:er:** Live-kort för totalt antal enheter, åtgärdskrav, kritiska larm och klara enheter.
-- **Visualisering & Verktyg:** SVG-diagram för statusfördelning, marginalkalkylator och checklista inför drift.
-- **Design & Användbarhet:** Mörkt glastema & ljust tema, språkväxlare (**SV / EN**), samt utskriftsvänlig vy (`@media print`).
-- **Sparas lokalt:** All data, tema och språkval sparas automatiskt i webbläsarens `localStorage`.
+## Viktigt före uppladdning
+Lägg din bildfil **`WearlineSpacesship_2.jpg`** i samma mapp (repo-roten) som `index.html`, `styles.css` och `app.js`.
 
-## Filer
-- `index.html` — Huvudstruktur och modal
-- `styles.css` — Tema, glasmorfism och utskriftslayout
-- `app.js` — All logik, diagram, import/export och `localStorage`
-- `README.md` — Denna dokumentation
-
-## Publicera på GitHub Pages
-1. Skapa ett nytt repository på GitHub.
-2. Ladda upp `index.html`, `styles.css`, `app.js` och `README.md`.
-3. Gå till **Settings → Pages**.
-4. Välj branch `main` och mapp `/ (root)`, och klicka på **Save**.
+## Nyheter i v3
+- **Fullskärmsbakgrund (`WearlineSpacesship_2.jpg`):** Med mörkt skyddslager för bra läsbarhet samt knapp för att växla mellan **Bild**, **Mörk** och **Ljus** bakgrund.
+- **Live-nedräkning till nästa underhållsfönster:** Med knappar för `+72h` och valfri tid.
+- **Flera farkoster / profiler:** Växla mellan *Wearline SpaceShip Alpha* och *Wearline Cargo Runner B2*.
+- **Kritisk varningsbanner + snabbfilter:** Tydlig banner när något är `Kritisk`, samt knapp för **Endast varningar**.
+- **Förifyllda komponenter:** *Plasma Thrusters*, *Hull Plating Segment A1*, *Shield Emitter Array*, *Power Core Regulator*, *Life Support Filter* och *Navigation Array*.
