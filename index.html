@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEMINI STUDIO OMEGA MAX</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-input: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --purple: #a78bfa;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+    }
+    .brand span.badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    nav {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.55rem 1.5rem;
+    }
+    nav button {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    nav button:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+    }
+    nav button.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    main {
+      flex: 1;
+      padding: 1.5rem;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .workspace { display: none; }
+    .workspace.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+    .card h2, .card h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      margin-top: 0.7rem;
+    }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 75px; resize: vertical; }
+    .btn {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+    .item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .item-title { font-weight: 600; font-size: 0.9rem; }
+    .item-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .pill {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+    }
+    .pill-success { background: rgba(52, 211, 153, 0.15); color: var(--success); }
+    .pill-warning { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
+    .pill-danger { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+    .svg-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      height: 290px;
+      overflow: hidden;
+      position: relative;
+    }
+    svg { width: 100%; height: 100%; display: block; }
+    .timer-display {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      margin: 0.5rem 0;
+    }
+    .muted { color: var(--text-muted); font-size: 0.85rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 0.8rem 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+    }
+    pre.export-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      max-height: 260px;
+      overflow: auto;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>MEMINI STUDIO</span>
+      <span class="badge">OMEGA MAX</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" id="langToggle" onclick="toggleLang()">EN</button>
+      <button class="btn btn-secondary" onclick="saveState(true)" id="saveBtn">Spara</button>
+    </div>
+  </header>
+
+  <nav id="mainNav">
+    <button class="active" data-tab="ideate" onclick="switchTab('ideate')">1. Ideate</button>
+    <button data-tab="think" onclick="switchTab('think')">2. Think &amp; Map</button>
+    <button data-tab="build" onclick="switchTab('build')">3. Build &amp; Make</button>
+    <button data-tab="research" onclick="switchTab('research')">4. Research</button>
+    <button data-tab="review" onclick="switchTab('review')">5. Develop &amp; Review</button>
+    <button data-tab="export" onclick="switchTab('export')">6. Compare &amp; Export</button>
+  </nav>
+
+  <main>
+    <!-- 1. IDEATE -->
+    <section id="tab-ideate" class="workspace active">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="ideate_add">Lägg till idé</h2>
+          <label data-i18n="title">Titel</label>
+          <input type="text" id="ideaTitle" placeholder="T.ex. Lansera ny modul..." />
+          <label data-i18n="desc">Beskrivning</label>
+          <textarea id="ideaDesc" placeholder="Vad vill du uppnå och varför?"></textarea>
+          <label data-i18n="priority">Prioritet</label>
+          <select id="ideaPrio">
+            <option value="Hög">Hög</option>
+            <option value="Medel" selected>Medel</option>
+            <option value="Låg">Låg</option>
+          </select>
+          <div class="row">
+            <button class="btn" onclick="addIdea()" data-i18n="add">Lägg till</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="ideate_list">Idébank</h2>
+          <div id="ideaList" class="item-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THINK & MAP -->
+    <section id="tab-think" class="workspace">
+      <div class="grid">
+        <div class="card">
+          <h2>Kausalgraf &amp; Noder (SVG)</h2>
+          <div class="svg-box">
+            <svg id="causalSvg" viewBox="0 0 600 280"></svg>
+          </div>
+          <div class="row">
+            <input type="text" id="nodeLabel" placeholder="Ny nod..." style="flex:1; min-width:140px;" />
+            <select id="nodeType" style="width:auto;">
+              <option value="Mål">Mål</option>
+              <option value="Antagande">Antagande</option>
+              <option value="Risk">Risk</option>
+            </select>
+            <button class="btn" onclick="addNode()">+ Nod</button>
+          </div>
+          <div id="nodeInspector" class="item-meta" style="margin-top:0.65rem;">Klicka på en nod för att inspektera.</div>
+        </div>
+
+        <div class="card">
+          <h2>Red Team &amp; 5-Whys</h2>
+          <label>Svaghet / Motargument</label>
+          <input type="text" id="rtText" placeholder="Vad kan gå fel?" />
+          <label>Allvarlighetsgrad (1–10)</label>
+          <input type="number" id="rtScore" min="1" max="10" value="6" />
+          <label>Åtgärd / Mitigation</label>
+          <input type="text" id="rtFix" placeholder="Hur mildrar vi risken?" />
+          <div class="row">
+            <button class="btn" onclick="addRedTeam()">Lägg till risk</button>
+          </div>
+          <div id="rtList" class="item-list"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <h2>Pareto Trade-off (Effekt vs. Ansträngning)</h2>
+        <div class="row" style="margin-top:0;">
+          <input type="text" id="pName" placeholder="Alternativ..." style="flex:1; min-width:150px;" />
+          <label style="margin:0;">Effekt (1–10) <input type="number" id="pImpact" min="1" max="10" value="8" style="width:65px; display:inline-block;" /></label>
+          <label style="margin:0;">Kostnad (1–10) <input type="number" id="pCost" min="1" max="10" value="4" style="width:65px; display:inline-block;" /></label>
+          <button class="btn" onclick="addPareto()">+ Lägg till</button>
+        </div>
+        <div id="paretoList" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. BUILD & MAKE -->
+    <section id="tab-build" class="workspace">
+      <div class="grid">
+        <div class="card">
+          <h2>Milstolpar (Prognos vs. Utfall)</h2>
+          <label>Milstolpe</label>
+          <input type="text" id="msTitle" placeholder="T.ex. Publicera på GitHub Pages" />
+          <div class="row">
+            <input type="number" id="msEst" placeholder="Prognos (tim)" min="0.5" step="0.5" value="2" style="flex:1;" />
+            <input type="number" id="msAct" placeholder="Utfall (tim)" min="0" step="0.5" value="0" style="flex:1;" />
+            <button class="btn" onclick="addMilestone()">+ Lägg till</button>
+          </div>
+          <div id="msList" class="item-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Fokustimer (25 min Sprint)</h2>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="row">
+            <button class="btn" onclick="startTimer()">Starta</button>
+            <button class="btn btn-secondary" onclick="pauseTimer()">Pausa</button>
+            <button class="btn btn-secondary" onclick="resetTimer()">Nollställ</button>
+          </div>
+          <p class="muted">Använd sprinttimern för att hålla fokus på en uppgift i taget.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RESEARCH -->
+    <section id="tab-research" class="workspace">
+      <div class="grid">
+        <div class="card">
+          <h2>Evidenskort &amp; Källor</h2>
+          <label>Påstående / Fråga</label>
+          <input type="text" id="resTitle" placeholder="Vad undersöker du?" />
+          <label>Källa / Länk</label>
+          <input type="text" id="resSource" placeholder="https://..." />
+          <label>Sammanfattning</label>
+          <textarea id="resNote" placeholder="Viktigaste insikterna..."></textarea>
+          <div class="row">
+            <button class="btn" onclick="addResearch()">Spara kort</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Sparad forskning</h2>
+          <div id="resList" class="item-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DEVELOP & REVIEW -->
+    <section id="tab-review" class="workspace">
+      <div class="grid">
+        <div class="card">
+          <h2>A/B-Experiment &amp; Retrospektiv</h2>
+          <label>Hypotes / Experiment</label>
+          <input type="text" id="expTitle" placeholder="Om vi gör X så händer Y..." />
+          <label>Status</label>
+          <select id="expStatus">
+            <option value="Planerad">Planerad</option>
+            <option value="Pågår">Pågår</option>
+            <option value="Klar">Klar</option>
+          </select>
+          <label>Lärdom / Utfall</label>
+          <textarea id="expNote" placeholder="Vad lärde vi oss?"></textarea>
+          <div class="row">
+            <button class="btn" onclick="addExperiment()">Lägg till</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Experimentlogg</h2>
+          <div id="expList" class="item-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMPARE & EXPORT -->
+    <section id="tab-export" class="workspace">
+      <div class="grid">
+        <div class="card">
+          <h2>Exportera data</h2>
+          <p class="muted">All data sparas automatiskt i din webbläsare (<code>localStorage</code>). Här kan du ladda ner en backup.</p>
+          <div class="row">
+            <button class="btn" onclick="downloadFile('json')">Ladda ner JSON</button>
+            <button class="btn btn-secondary" onclick="downloadFile('md')">Ladda ner Markdown</button>
+            <button class="btn btn-danger" onclick="resetAll()">Rensa all data</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Förhandsvisning (Markdown)</h2>
+          <pre class="export-box" id="exportPreview"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MEMINI STUDIO OMEGA MAX &bull; 100% lokal lagring i webbläsaren &bull; Ingen build-process krävs
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'memini_studio_omega_max_v2';
+    let lang = 'sv';
+    let timerInterval = null;
+    let timerSeconds = 25 * 60;
+
+    const defaultState = {
+      ideas: [
+        { id: 1, title: 'Publicera på GitHub Pages', desc: 'Ladda upp ren index.html och aktivera Pages.', prio: 'Hög' }
+      ],
+      nodes: [
+        { id: 1, label: 'Huvudmål', type: 'Mål', x: 110, y: 140 },
+        { id: 2, label: 'Nyckelfaktor', type: 'Antagande', x: 300, y: 90 },
+        { id: 3, label: 'Möjlig risk', type: 'Risk', x: 490, y: 150 }
+      ],
+      redTeam: [
+        { id: 1, text: 'För komplex setup vid lansering', score: 7, fix: 'Håll allt i en enda felfri index.html' }
+      ],
+      pareto: [
+        { id: 1, name: 'Single-file HTML', impact: 9, cost: 2 },
+        { id: 2, name: 'Tungt ramverk', impact: 6, cost: 8 }
+      ],
+      milestones: [
+        { id: 1, title: 'Paketera & ladda upp', est: 1, act: 0.5 }
+      ],
+      research: [],
+      experiments: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return Object.assign({}, defaultState, JSON.parse(raw));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState(notify = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (notify) {
+          const btn = document.getElementById('saveBtn');
+          const old = btn.textContent;
+          btn.textContent = lang === 'sv' ? 'Sparat!' : 'Saved!';
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        }
+      } catch (e) {}
+      renderExport();
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.workspace').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('#mainNav button').forEach(btn => btn.classList.remove('active'));
+      const target = document.getElementById('tab-' + id);
+      const navBtn = document.querySelector('#mainNav button[data-tab="' + id + '"]');
+      if (target) target.classList.add('active');
+      if (navBtn) navBtn.classList.add('active');
+      if (id === 'export') renderExport();
+    }
+
+    function toggleLang() {
+      lang = lang === 'sv' ? 'en' : 'sv';
+      document.getElementById('langToggle').textContent = lang === 'sv' ? 'EN' : 'SV';
+      document.getElementById('saveBtn').textContent = lang === 'sv' ? 'Spara' : 'Save';
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    /* IDEATE */
+    function addIdea() {
+      const title = document.getElementById('ideaTitle').value.trim();
+      const desc = document.getElementById('ideaDesc').value.trim();
+      const prio = document.getElementById('ideaPrio').value;
+      if (!title) return;
+      state.ideas.unshift({ id: Date.now(), title, desc, prio });
+      document.getElementById('ideaTitle').value = '';
+      document.getElementById('ideaDesc').value = '';
+      saveState(); renderIdeas();
+    }
+    function delIdea(id) {
+      state.ideas = state.ideas.filter(x => x.id !== id);
+      saveState(); renderIdeas();
+    }
+    function renderIdeas() {
+      const el = document.getElementById('ideaList');
+      if (!state.ideas.length) { el.innerHTML = '<div class="muted">Inga idéer än.</div>'; return; }
+      el.innerHTML = state.ideas.map(i => `
+        <div class="item">
+          <div>
+            <div class="item-title">${esc(i.title)} <span class="pill ${i.prio==='Hög'?'pill-danger':i.prio==='Medel'?'pill-warning':'pill-success'}">${esc(i.prio)}</span></div>
+            <div class="item-meta">${esc(i.desc)}</div>
+          </div>
+          <button class="btn btn-danger" onclick="delIdea(${i.id})">×</button>
+        </div>`).join('');
+    }
+
+    /* THINK & MAP - SVG */
+    function addNode() {
+      const label = document.getElementById('nodeLabel').value.trim();
+      const type = document.getElementById('nodeType').value;
+      if (!label) return;
+      const x = 80 + Math.random() * 440;
+      const y = 55 + Math.random() * 170;
+      state.nodes.push({ id: Date.now(), label, type, x, y });
+      document.getElementById('nodeLabel').value = '';
+      saveState(); renderSvg();
+    }
+    function inspectNode(id) {
+      const n = state.nodes.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('nodeInspector').innerHTML =
+        `Vald nod: <strong>${esc(n.label)}</strong> (${esc(n.type)}) &nbsp; ` +
+        `<button class="btn btn-danger" style="padding:0.15rem 0.5rem; font-size:0.75rem;" onclick="delNode(${n.id})">Ta bort</button>`;
+    }
+    function delNode(id) {
+      state.nodes = state.nodes.filter(x => x.id !== id);
+      document.getElementById('nodeInspector').textContent = 'Nod borttagen.';
+      saveState(); renderSvg();
+    }
+    function renderSvg() {
+      const svg = document.getElementById('causalSvg');
+      let lines = '';
+      for (let i = 0; i < state.nodes.length - 1; i++) {
+        const a = state.nodes[i], b = state.nodes[i + 1];
+        lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#475569" stroke-width="2" />`;
+      }
+      const colors = { 'Mål': '#38bdf8', 'Antagande': '#a78bfa', 'Risk': '#f87171' };
+      const nodes = state.nodes.map(n => `
+        <g style="cursor:pointer" onclick="inspectNode(${n.id})">
+          <circle cx="${n.x}" cy="${n.y}" r="22" fill="#1e293b" stroke="${colors[n.type] || '#38bdf8'}" stroke-width="3" />
+          <text x="${n.x}" y="${n.y + 38}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">${esc(n.label)}</text>
+        </g>`).join('');
+      svg.innerHTML = lines + nodes;
+    }
+
+    /* RED TEAM */
+    function addRedTeam() {
+      const text = document.getElementById('rtText').value.trim();
+      const score = Number(document.getElementById('rtScore').value) || 5;
+      const fix = document.getElementById('rtFix').value.trim();
+      if (!text) return;
+      state.redTeam.unshift({ id: Date.now(), text, score, fix });
+      document.getElementById('rtText').value = '';
+      document.getElementById('rtFix').value = '';
+      saveState(); renderRedTeam();
+    }
+    function delRedTeam(id) {
+      state.redTeam = state.redTeam.filter(x => x.id !== id);
+      saveState(); renderRedTeam();
+    }
+    function renderRedTeam() {
+      const el = document.getElementById('rtList');
+      if (!state.redTeam.length) { el.innerHTML = '<div class="muted">Inga risker tillagda.</div>'; return; }
+      el.innerHTML = state.redTeam.map(r => `
+        <div class="item">
+          <div>
+            <div class="item-title">${esc(r.text)} <span class="pill ${r.score>=7?'pill-danger':'pill-warning'}">${r.score}/10</span></div>
+            <div class="item-meta">Åtgärd: ${esc(r.fix || '—')}</div>
+          </div>
+          <button class="btn btn-danger" onclick="delRedTeam(${r.id})">×</button>
+        </div>`).join('');
+    }
+
+    /* PARETO */
+    function addPareto() {
+      const name = document.getElementById('pName').value.trim();
+      const impact = Number(document.getElementById('pImpact').value) || 5;
+      const cost = Number(document.getElementById('pCost').value) || 5;
+      if (!name) return;
+      state.pareto.push({ id: Date.now(), name, impact, cost });
+      document.getElementById('pName').value = '';
+      saveState(); renderPareto();
+    }
+    function delPareto(id) {
+      state.pareto = state.pareto.filter(x => x.id !== id);
+      saveState(); renderPareto();
+    }
+    function renderPareto() {
+      const el = document.getElementById('paretoList');
+      if (!state.pareto.length) { el.innerHTML = '<div class="muted">Inga alternativ än.</div>'; return; }
+      const sorted = [...state.pareto].sort((a, b) => (b.impact / Math.max(1, b.cost)) - (a.impact / Math.max(1, a.cost)));
+      el.innerHTML = sorted.map(p => {
+        const ratio = (p.impact / Math.max(1, p.cost)).toFixed(2);
+        return `
+        <div class="item">
+          <div>
+            <div class="item-title">${esc(p.name)} <span class="pill pill-success">Kvot: ${ratio}</span></div>
+            <div class="item-meta">Effekt: ${p.impact}/10 &bull; Kostnad: ${p.cost}/10</div>
+          </div>
+          <button class="btn btn-danger" onclick="delPareto(${p.id})">×</button>
+        </div>`;
+      }).join('');
+    }
+
+    /* BUILD & TIMER */
+    function addMilestone() {
+      const title = document.getElementById('msTitle').value.trim();
+      const est = Number(document.getElementById('msEst').value) || 0;
+      const act = Number(document.getElementById('msAct').value) || 0;
+      if (!title) return;
+      state.milestones.push({ id: Date.now(), title, est, act });
+      document.getElementById('msTitle').value = '';
+      saveState(); renderMilestones();
+    }
+    function delMilestone(id) {
+      state.milestones = state.milestones.filter(x => x.id !== id);
+      saveState(); renderMilestones();
+    }
+    function renderMilestones() {
+      const el = document.getElementById('msList');
+      if (!state.milestones.length) { el.innerHTML = '<div class="muted">Inga milstolpar än.</div>'; return; }
+      el.innerHTML = state.milestones.map(m => `
+        <div class="item">
+          <div>
+            <div class="item-title">${esc(m.title)}</div>
+            <div class="item-meta">Prognos: ${m.est} h &bull; Utfall: ${m.act} h</div>
+          </div>
+          <button class="btn btn-danger" onclick="delMilestone(${m.id})">×</button>
+        </div>`).join('');
+    }
+    function updateTimerUi() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) { timerSeconds--; updateTimerUi(); }
+        else { pauseTimer(); alert('Sprint klar!'); }
+      }, 1000);
+    }
+    function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
+    function resetTimer() { pauseTimer(); timerSeconds = 25 * 60; updateTimerUi(); }
+
+    /* RESEARCH */
+    function addResearch() {
+      const title = document.getElementById('resTitle').value.trim();
+      const source = document.getElementById('resSource').value.trim();
+      const note = document.getElementById('resNote').value.trim();
+      if (!title) return;
+      state.research.unshift({ id: Date.now(), title, source, note });
+      document.getElementById('resTitle').value = '';
+      document.getElementById('resSource').value = '';
+      document.getElementById('resNote').value = '';
+      saveState(); renderResearch();
+    }
+    function delResearch(id) {
+      state.research = state.research.filter(x => x.id !== id);
+      saveState(); renderResearch();
+    }
+    function renderResearch() {
+      const el = document.getElementById('resList');
+      if (!state.research.length) { el.innerHTML = '<div class="muted">Inget sparat än.</div>'; return; }
+      el.innerHTML = state.research.map(r => `
+        <div class="item">
+          <div>
+            <div class="item-title">${esc(r.title)}</div>
+            <div class="item-meta">${esc(r.note)} ${r.source ? `(${esc(r.source)})` : ''}</div>
+          </div>
+          <button class="btn btn-danger" onclick="delResearch(${r.id})">×</button>
+        </div>`).join('');
+    }
+
+    /* REVIEW */
+    function addExperiment() {
+      const title = document.getElementById('expTitle').value.trim();
+      const status = document.getElementById('expStatus').value;
+      const note = document.getElementById('expNote').value.trim();
+      if (!title) return;
+      state.experiments.unshift({ id: Date.now(), title, status, note });
+      document.getElementById('expTitle').value = '';
+      document.getElementById('expNote').value = '';
+      saveState(); renderExperiments();
+    }
+    function delExperiment(id) {
+      state.experiments = state.experiments.filter(x => x.id !== id);
+      saveState(); renderExperiments();
+    }
+    function renderExperiments() {
+      const el = document.getElementById('expList');
+      if (!state.experiments.length) { el.innerHTML = '<div class="muted">Inga experiment än.</div>'; return; }
+      el.innerHTML = state.experiments.map(e => `
+        <div class="item">
+          <div>
+            <div class="item-title">${esc(e.title)} <span class="pill">${esc(e.status)}</span></div>
+            <div class="item-meta">${esc(e.note)}</div>
+          </div>
+          <button class="btn btn-danger" onclick="delExperiment(${e.id})">×</button>
+        </div>`).join('');
+    }
+
+    /* EXPORT */
+    function buildMarkdown() {
+      let md = `# MEMINI STUDIO OMEGA MAX – Export\n\n`;
+      md += `## Idéer (${state.ideas.length})\n` + state.ideas.map(i => `- **${i.title}** [${i.prio}]: ${i.desc}`).join('\n') + `\n\n`;
+      md += `## Red Team (${state.redTeam.length})\n` + state.redTeam.map(r => `- **${r.text}** (${r.score}/10) – Åtgärd: ${r.fix}`).join('\n') + `\n\n`;
+      md += `## Pareto (${state.pareto.length})\n` + state.pareto.map(p => `- **${p.name}**: Effekt ${p.impact}, Kostnad ${p.cost}`).join('\n') + `\n\n`;
+      md += `## Milstolpar (${state.milestones.length})\n` + state.milestones.map(m => `- **${m.title}**: Prognos ${m.est}h, Utfall ${m.act}h`).join('\n') + `\n`;
+      return md;
+    }
+    function renderExport() {
+      const el = document.getElementById('exportPreview');
+      if (el) el.textContent = buildMarkdown();
+    }
+    function downloadFile(type) {
+      const content = type === 'json' ? JSON.stringify(state, null, 2) : buildMarkdown();
+      const mime = type === 'json' ? 'application/json' : 'text/markdown';
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `memini-studio-export.${type}`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    function resetAll() {
+      if (!confirm('Vill du rensa all sparad data?')) return;
+      state = JSON.parse(JSON.stringify(defaultState));
+      saveState(); initAll();
+    }
+
+    function initAll() {
+      renderIdeas(); renderSvg(); renderRedTeam(); renderPareto();
+      renderMilestones(); renderResearch(); renderExperiments(); renderExport(); updateTimerUi();
+    }
+    initAll();
+  </script>
+</body>
+</html>
