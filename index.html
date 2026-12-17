@@ -1,21 +1,4177 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEMINI STUDIO OMEGA MAX</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEMINI STUDIO OMEGA MAX — Kreativitet, Tänkande, Byggande, Forskning & Utveckling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 2rem; display: flex; justify-content: center; }
-    .card { max-width: 680px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 2rem; line-height: 1.6; }
-    code { background: #0f172a; padding: 0.2rem 0.45rem; border-radius: 6px; color: #38bdf8; }
-    h1 { margin-top: 0; color: #38bdf8; }
-  </style>
+  :root {
+    --bg-canvas: #faf7f2;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f2ece3;
+    --ink-primary: #1c1917;
+    --ink-secondary: #57534e;
+    --border-soft: #e6dfd5;
+    --accent-active: #d97706;
+    --dot-color: rgba(28, 25, 23, 0.09);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-canvas: #141210;
+      --bg-surface: #1e1b18;
+      --bg-subtle: #282420;
+      --ink-primary: #f5f2ed;
+      --ink-secondary: #b5ada3;
+      --border-soft: #332e29;
+      --dot-color: rgba(245, 242, 237, 0.08);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+    color: var(--ink-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-studio {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .container-omega {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 14px 56px;
+  }
+
+  @media (min-width: 640px) {
+    .container-omega {
+      padding: 24px 24px 68px;
+    }
+  }
+
+  .studio-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+    padding: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .studio-card {
+      padding: 20px;
+    }
+  }
+
+  .studio-subtle {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 920px) {
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 720px) {
+    .grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (min-width: 920px) {
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .row-gap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .between {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    border-radius: 9px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--bg-subtle);
+    color: var(--ink-primary);
+    padding: 8px 11px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent-active);
+    outline-offset: 2px;
+  }
+
+  .tactile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 110ms ease, background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+  }
+
+  .tactile-btn:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+  }
+
+  .tactile-btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .tactile-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #1c1917;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: #f59e0b;
+  }
+
+  .btn-violet {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+    color: #ffffff;
+  }
+
+  .btn-violet:hover:not(:disabled) {
+    background-color: #6d28d9;
+  }
+
+  .btn-emerald {
+    background-color: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+
+  .btn-emerald:hover:not(:disabled) {
+    background-color: #047857;
+  }
+
+  .btn-sky {
+    background-color: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+
+  .btn-sky:hover:not(:disabled) {
+    background-color: #0369a1;
+  }
+
+  .btn-rose {
+    background-color: #e11d48;
+    border-color: #e11d48;
+    color: #ffffff;
+  }
+
+  .btn-rose:hover:not(:disabled) {
+    background-color: #be123c;
+  }
+
+  .btn-teal {
+    background-color: #0d9488;
+    border-color: #0d9488;
+    color: #ffffff;
+  }
+
+  .btn-teal:hover:not(:disabled) {
+    background-color: #0f766e;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .nav-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .nav-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .nav-btn {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border-soft);
+    background-color: var(--bg-subtle);
+  }
+
+  .mind-stage {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--bg-subtle);
+    background-image:
+      linear-gradient(to right, var(--dot-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--dot-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+
+  @media (max-width: 640px) {
+    .mind-stage {
+      height: 350px;
+    }
+  }
+
+  .mind-node {
+    position: absolute;
+    width: 196px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    border: 2px solid var(--border-soft);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    cursor: grab;
+    z-index: 2;
+  }
+
+  .mind-node:active {
+    cursor: grabbing;
+  }
+
+  .mind-node.selected {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.24), 0 10px 22px rgba(0, 0, 0, 0.14);
+    z-index: 3;
+  }
+
+  .mind-node.link-source {
+    border-style: dashed;
+    border-color: #d97706;
+  }
+
+  input[type="range"] {
+    accent-color: var(--accent-active);
+    cursor: pointer;
+    width: 100%;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .confirm-box {
+    border: 1px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+    border-radius: 11px;
+    padding: 12px;
+  }
+
+  .pareto-plot {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-subtle);
+    padding: 18px 18px 24px 34px;
+    overflow: hidden;
+  }
+
+  .pareto-point {
+    position: absolute;
+    transform: translate(-50%, 50%);
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1.5px solid var(--border-soft);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+    white-space: nowrap;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pareto-point.frontier {
+    border-color: #059669;
+    background: #ecfdf5;
+    color: #065f46;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2), 0 6px 14px rgba(0, 0, 0, 0.12);
+    z-index: 4;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .pareto-point.frontier {
+      background: #064e3b;
+      color: #d1fae5;
+      border-color: #34d399;
+    }
+  }
+
+  #toast-root {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 360px;
+    pointer-events: none;
+  }
+
+  .toast-item {
+    pointer-events: auto;
+    padding: 11px 14px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    animation: toastIn 190ms ease-out;
+  }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>MEMINI STUDIO OMEGA MAX</h1>
-    <p>Ersätt den här filen med din exporterade <code>memini-studio.html</code> (döp om den till <code>index.html</code>) för att publicera hela studion direkt på GitHub Pages.</p>
-    <p>Allt i detta paket (<code>.nojekyll</code>, <code>README.md</code>, <code>.gitignore</code> och <code>.github/workflows/deploy.yml</code>) är redan färdigkonfigurerat för GitHub Pages.</p>
-  </div>
+  <div id="app"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    /**
+     * MEMINI STUDIO OMEGA MAX
+     * Complete single-file studio with SE/EN bilingual toggle, Undo/Redo history,
+     * and deeply upgraded Workspace 2 (Think & Map): directional SVG knowledge/causal graph
+     * with dependency & blind-spot inspector, live Pareto frontier & weight sensitivity explorer,
+     * and structured Red Team + 5-Whys counterargument builder linked to graph nodes.
+     */
+    const STORAGE_KEY = 'memini_studio_omega_max_v1';
+    const FALLBACK_KEYS = ['memini_studio_ultra_max_v1', 'memini_studio_max_v1', 'memini_studio_v1'];
+    const MAX_UNDO_STACK = 35;
+
+    const I18N = {
+      sv: {
+        langLabel: 'Språk',
+        keysHint: 'Tangenter 1–6',
+        undo: 'Ångra',
+        redo: 'Gör om',
+        graphTitle: 'Interaktiv riktad kunskaps- & kausalitetsgraf',
+        graphSubtitle: 'Panorera eller dra noder, filtrera nodtyp, koppla riktade pilar (⇄ Länk) och inspektera beroenden & blinda fläckar.',
+        inspectorTitle: 'Nodinspektör · Beroenden & Blinda fläckar',
+        paretoTitle: 'Pareto avvägnings- & känslighetsutforskare',
+        paretoSubtitle: 'Plotta två konkurrerande axlar med live-markering av Pareto-optimal front och viktreglage.',
+        redTeamBuilderTitle: 'Red Team & 5 Whys motargumentsbyggare (kopplad till nod)',
+        redTeamBuilderSubtitle: 'Bygg motargument och 5-Whys-kedja kopplad till en grafnod, poängsätt sårbarhet och generera motåtgärder.',
+        generateMitigation: '⚡ Generera motåtgärder'
+      },
+      en: {
+        langLabel: 'Language',
+        keysHint: 'Keys 1–6',
+        undo: 'Undo',
+        redo: 'Redo',
+        graphTitle: 'Interactive Directional Knowledge & Causal Graph',
+        graphSubtitle: 'Pan or drag nodes, filter by node type, connect directed links (⇄ Link), and inspect dependencies & blind spots.',
+        inspectorTitle: 'Node Inspector · Dependencies & Blind Spots',
+        paretoTitle: 'Pareto Trade-Off & Sensitivity Explorer',
+        paretoSubtitle: 'Plot two competing axes with live Pareto-optimal frontier highlighting and real-time weight sliders.',
+        redTeamBuilderTitle: 'Red Team & 5-Whys Counterargument Builder (Node-Linked)',
+        redTeamBuilderSubtitle: 'Build counterarguments and 5-Whys chains linked to a graph node, score vulnerability severity, and generate mitigations.',
+        generateMitigation: '⚡ Generate Mitigations'
+      }
+    };
+
+    const MODES = [
+      { id: 'ideate', key: '1', label: '1 · IDEATE / IDÉ', subtitle: 'Remix, Pipeline & Quick Promote', accent: '#d97706', btnClass: 'btn-primary' },
+      { id: 'think', key: '2', label: '2 · THINK / TÄNK', subtitle: 'Graph, Pareto Frontier & Red Team 5-Whys', accent: '#7c3aed', btnClass: 'btn-violet' },
+      { id: 'build', key: '3', label: '3 · BUILD / BYGG', subtitle: 'Milestones, Forecast & Sprint Timer', accent: '#059669', btnClass: 'btn-emerald' },
+      { id: 'research', key: '4', label: '4 · RESEARCH / FORSKA', subtitle: 'Evidence, Questions & A/B Lab', accent: '#0284c7', btnClass: 'btn-sky' },
+      { id: 'develop', key: '5', label: '5 · DEVELOP / UTVECKLA', subtitle: 'Habits, Trends & Retrospectives', accent: '#e11d48', btnClass: 'btn-rose' },
+      { id: 'compare', key: '6', label: '6 · COMPARE / EXPORT', subtitle: 'Side-by-Side, Health, MD/TXT/JSON', accent: '#0d9488', btnClass: 'btn-teal' }
+    ];
+
+    const IDEA_STATUSES = ['Seed / Frö', 'Exploring / Utforskar', 'Prototyping / Prototypar', 'Validated / Validerad', 'Parked / Pausad'];
+    const NODE_TYPES = ['Idea', 'Assumption', 'Risk', 'Evidence', 'Milestone'];
+    const MILESTONE_STATUSES = ['Planned / Planerad', 'In Progress / Pågår', 'Shipped / Skeppad', 'Blocked / Blockerad'];
+    const EXP_DECISIONS = ['Keep', 'Adjust', 'Scrap'];
+
+    const PARETO_AXES = [
+      { key: 'impact', label: 'Impact / Effekt' },
+      { key: 'effort', label: 'Effort / Insats' },
+      { key: 'speed', label: 'Speed / Snabbhet' },
+      { key: 'risk', label: 'Risk / Sårbarhet' },
+      { key: 'novelty', label: 'Novelty / Nyhet' }
+    ];
+
+    const IDEA_STATUSES = ['Seed / Frö', 'Exploring / Utforskar', 'Prototyping / Prototypar', 'Validated / Validerad', 'Parked / Pausad'];
+    const NODE_TYPES = ['Idea', 'Insight', 'Hypothesis', 'Risk', 'Counterargument', 'Milestone', 'Metric', 'Source'];
+    const MILESTONE_STATUSES = ['Planned / Planerad', 'In Progress / Pågår', 'Shipped / Skeppad', 'Blocked / Blockerad'];
+    const EXP_DECISIONS = ['Keep', 'Adjust', 'Scrap'];
+
+    const WEIGHT_PROFILES = {
+      speed: {
+        label: 'Speed / Snabbhet',
+        weights: { impact: 1.1, novelty: 0.9, feasibility: 1.5, speed: 2.1, lowRisk: 1.1 }
+      },
+      quality: {
+        label: 'Quality / Kvalitet',
+        weights: { impact: 1.8, novelty: 1.4, feasibility: 1.3, speed: 0.8, lowRisk: 1.4 }
+      },
+      lowRisk: {
+        label: 'Low Risk / Låg risk',
+        weights: { impact: 1.0, novelty: 0.8, feasibility: 1.6, speed: 1.1, lowRisk: 2.2 }
+      },
+      balanced: {
+        label: 'Balanced / Balanserad',
+        weights: { impact: 1.4, novelty: 1.2, feasibility: 1.3, speed: 1.2, lowRisk: 1.3 }
+      }
+    };
+
+    const REMIX_AXES = {
+      domains: [
+        'Taktila ljud- & synthverktyg (Tactile Audio)',
+        'Kunskapsgrafer & forskningsflöden (Knowledge Graphs)',
+        'Mikro-odling & fysisk sensorik (Bio & Sensor Lab)',
+        'Interaktiva simuleringar & spel (Simulations)',
+        'Fokus-, energi- & vanelabb (Focus & Craft)'
+      ],
+      constraints: [
+        'Max 20 min till körbar prototyp (20m MVP)',
+        'Noll dolda menyer i kärnflödet (Zero Hidden Steps)',
+        '100% lokal lagring utan beroenden (Local-First)',
+        'Måste ha tydlig prognos vs. faktiskt utfall',
+        'Måste kunna testas med A/B-variabel'
+      ],
+      audiences: [
+        'Solo-skapare & makers (Solo Makers)',
+        'Tvärvetenskapliga forskare (Researchers)',
+        'Produkt- & designteam (Product Teams)',
+        'Studenter & unga utforskare (Learners)',
+        'Återkommande sprintteam (Sprint Teams)'
+      ],
+      mechanics: [
+        'Red Team-motargument före byggstart',
+        'A/B-jämförelse av två mikro-varianter',
+        'Direkt koppling mellan hypotes, risk & milstolpe',
+        'Energi- & fokusdelta före/efter pass',
+        'Avvägningsmatris mellan hastighet, kvalitet & risk'
+      ]
+    };
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function escapeAttr(value) {
+      return String(value ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\r?\n/g, ' ');
+    }
+
+    function formatDateTime(ts) {
+      try {
+        return new Date(ts).toLocaleString('sv-SE', {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function calcDeltaInfo(baseline, current) {
+      const b = Number(baseline);
+      const c = Number(current);
+      if (Number.isNaN(b) || Number.isNaN(c)) {
+        return { diff: 0, pct: null, label: '0' };
+      }
+      const diff = Number((c - b).toFixed(2));
+      const pct = b !== 0 ? Number((((c - b) / Math.abs(b)) * 100).toFixed(1)) : null;
+      const sign = diff > 0 ? '+' : '';
+      const pctStr = pct !== null ? ` (${pct > 0 ? '+' : ''}${pct}%)` : '';
+      return {
+        diff,
+        pct,
+        label: `${sign}${diff}${pctStr}`
+      };
+    }
+
+    function calcForecastAccuracy(forecastVal, actualVal) {
+      const f = Number(forecastVal);
+      const a = Number(actualVal);
+      if (Number.isNaN(f) || Number.isNaN(a)) {
+        return { accuracyPct: 0, errorAbs: 0, summary: '—' };
+      }
+      const denom = Math.max(Math.abs(f), Math.abs(a), 1);
+      const errorAbs = Number(Math.abs(a - f).toFixed(2));
+      const accuracyPct = Math.max(0, Math.min(100, Number(((1 - errorAbs / denom) * 100).toFixed(1))));
+      const diff = Number((a - f).toFixed(2));
+      return {
+        accuracyPct,
+        errorAbs,
+        diff,
+        summary: `${accuracyPct}% träffsäkerhet (prognos ${f} vs. utfall ${a}, avvikelse ${diff >= 0 ? '+' + diff : diff})`
+      };
+    }
+
+    function createSeedState() {
+      const now = Date.now();
+      const hr = 3600 * 1000;
+      return {
+        lang: 'sv',
+        activeMode: 'ideate',
+        sparks: [
+          {
+            id: 'spk_1',
+            title: 'Tactile A/B Sound & Logic Patcher',
+            tag: 'Audio / Ljud',
+            status: 'Prototyping / Prototypar',
+            domain: REMIX_AXES.domains[0],
+            constraint: REMIX_AXES.constraints[0],
+            audience: REMIX_AXES.audiences[0],
+            mechanic: REMIX_AXES.mechanics[1],
+            energy: 5,
+            impact: 5,
+            novelty: 5,
+            effort: 2,
+            thought: 'Jämför två ljud- eller styrparametrar direkt i realtid med omedelbar A/B-växling.',
+            createdAt: now - 5 * hr
+          },
+          {
+            id: 'spk_2',
+            title: 'Hypothesis-to-Milestone Traceability',
+            tag: 'Research / Forskning',
+            status: 'Validated / Validerad',
+            domain: REMIX_AXES.domains[1],
+            constraint: REMIX_AXES.constraints[3],
+            audience: REMIX_AXES.audiences[1],
+            mechanic: REMIX_AXES.mechanics[2],
+            energy: 4,
+            impact: 5,
+            novelty: 4,
+            effort: 2,
+            thought: 'Håller varje hypotes, öppen fråga och motargument kopplad till faktisk byggleverans.',
+            createdAt: now - 3.5 * hr
+          },
+          {
+            id: 'spk_3',
+            title: 'Red Team & Pareto Trade-Off Radar',
+            tag: 'Strategy / Beslut',
+            status: 'Exploring / Utforskar',
+            domain: REMIX_AXES.domains[4],
+            constraint: REMIX_AXES.constraints[1],
+            audience: REMIX_AXES.audiences[2],
+            mechanic: REMIX_AXES.mechanics[0],
+            energy: 4,
+            impact: 4,
+            novelty: 4,
+            effort: 2,
+            thought: 'Synliggör dolda blinda fläckar och motstridiga mål innan byggtid låses.',
+            createdAt: now - 2 * hr
+          },
+          {
+            id: 'spk_4',
+            title: 'Dual-Chamber Micro-Habitat Monitor',
+            tag: 'Hardware / Sensorik',
+            status: 'Seed / Frö',
+            domain: REMIX_AXES.domains[2],
+            constraint: REMIX_AXES.constraints[4],
+            audience: REMIX_AXES.audiences[3],
+            mechanic: REMIX_AXES.mechanics[1],
+            energy: 3,
+            impact: 3,
+            novelty: 4,
+            effort: 3,
+            thought: 'Ställer två testmiljöer mot varandra med tydlig variabel och mätbar förändring.',
+            createdAt: now - 1 * hr
+          }
+        ],
+        remixes: [
+          {
+            id: 'rmx_1',
+            domain: REMIX_AXES.domains[1],
+            constraint: REMIX_AXES.constraints[0],
+            audience: REMIX_AXES.audiences[2],
+            mechanic: REMIX_AXES.mechanics[0],
+            prompt: 'Bygg en 20-minuters prototyp för produktteam inom kunskapsgrafer som testar starkaste Red Team-invändningen först.',
+            createdAt: now - 40 * 60 * 1000
+          }
+        ],
+        mind: {
+          panX: 0,
+          panY: 0,
+          zoom: 1,
+          typeFilter: 'ALL',
+          searchQuery: '',
+          selectedNodeId: 'nd_1',
+          linkFromId: null,
+          nodes: [
+            { id: 'nd_1', text: 'MEMINI OMEGA MAX Core Loop', type: 'Idea', x: 34, y: 52 },
+            { id: 'nd_2', text: 'Antagande: Tydlig variabel ger renare A/B-beslut', type: 'Assumption', x: 274, y: 32 },
+            { id: 'nd_3', text: 'Risk: För många fält sänker tempot', type: 'Risk', x: 274, y: 176 },
+            { id: 'nd_4', text: 'Bevis: Sprint- & prognoslogg visar snabbare kalibrering', type: 'Evidence', x: 520, y: 32 },
+            { id: 'nd_5', text: 'Milstolpe: Pareto-front & Red Team 5-Whys', type: 'Milestone', x: 520, y: 176 },
+            { id: 'nd_6', text: 'Antagande: Användare testar motargument före bygge', type: 'Assumption', x: 274, y: 314 }
+          ],
+          edges: [
+            { id: 'ed_1', from: 'nd_1', to: 'nd_2' },
+            { id: 'ed_2', from: 'nd_1', to: 'nd_3' },
+            { id: 'ed_3', from: 'nd_3', to: 'nd_4' },
+            { id: 'ed_4', from: 'nd_2', to: 'nd_5' },
+            { id: 'ed_5', from: 'nd_6', to: 'nd_2' },
+            { id: 'ed_6', from: 'nd_3', to: 'nd_5' }
+          ]
+        },
+        pareto: {
+          axisX: 'effort',
+          axisY: 'impact',
+          weightX: 1.0,
+          weightY: 1.4,
+          candidates: [
+            { id: 'p_1', label: '20m Core Prototype', impact: 4.6, effort: 1.5, speed: 4.8, risk: 1.8, novelty: 3.8 },
+            { id: 'p_2', label: 'Red Team + 5-Whys Gate', impact: 4.4, effort: 2.0, speed: 3.9, risk: 1.6, novelty: 4.1 },
+            { id: 'p_3', label: 'Pareto Frontier Explorer', impact: 4.2, effort: 2.4, speed: 3.5, risk: 2.0, novelty: 4.2 },
+            { id: 'p_4', label: 'Full Custom Engine', impact: 4.8, effort: 4.7, speed: 1.7, risk: 4.2, novelty: 4.5 },
+            { id: 'p_5', label: 'Manual Spreadsheet Loop', impact: 2.4, effort: 2.8, speed: 2.5, risk: 3.4, novelty: 1.6 }
+          ]
+        },
+        matrix: {
+          activeProfile: 'balanced',
+          scenarioShift: 0,
+          weights: { ...WEIGHT_PROFILES.balanced.weights },
+          criteria: [
+            { key: 'impact', label: 'Impact / Effekt' },
+            { key: 'novelty', label: 'Novelty / Nyhet' },
+            { key: 'feasibility', label: 'Feasibility / Genomförbarhet' },
+            { key: 'speed', label: 'Speed / Snabbhet' },
+            { key: 'lowRisk', label: 'Low Risk / Låg risk' }
+          ],
+          options: [
+            {
+              id: 'opt_1',
+              name: 'OMEGA MAX Single-File Studio',
+              notes: 'Full offline-persistens, MD/TXT/JSON-export, Red Team & Pareto i ett.',
+              scores: { impact: 5, novelty: 4, feasibility: 5, speed: 5, lowRisk: 4 }
+            },
+            {
+              id: 'opt_2',
+              name: 'Modular Plugin Architecture',
+              notes: 'Hög flexibilitet över tid, men mer startkostnad och integrationsrisk.',
+              scores: { impact: 4, novelty: 4, feasibility: 3, speed: 2, lowRisk: 3 }
+            },
+            {
+              id: 'opt_3',
+              name: 'Heavy Multi-Service Stack',
+              notes: 'Stort omfång men långsammare iteration i kreativa faser.',
+              scores: { impact: 3, novelty: 2, feasibility: 2, speed: 1, lowRisk: 2 }
+            }
+          ],
+          snapshots: [
+            {
+              id: 'snp_1',
+              label: 'Startpunkt — Balanced',
+              profile: 'balanced',
+              winnerName: 'OMEGA MAX Single-File Studio',
+              topScore: 4.62,
+              createdAt: now - 2 * hr
+            }
+          ]
+        },
+        risks: [
+          {
+            id: 'rsk_1',
+            title: 'Överbyggnad innan kärnloop är testad',
+            kind: 'Pre-Mortem',
+            likelihood: 4,
+            impact: 4,
+            mitigation: 'Avgränsa varje sprint till ett mätbart mål och en konkret leverans.',
+            whysChain: '1. Varför byggs för mycket? -> Många idéer. 2. Varför stoppas det inte? -> Ingen tydlig stoppregel. 3. Grundorsak -> Saknad tidsbox & avgränsning.',
+            linkedItem: 'OMEGA MAX Single-File Studio'
+          },
+          {
+            id: 'rsk_2',
+            title: 'Efterhandsrationalisering av resultat',
+            kind: '5 Whys',
+            likelihood: 3,
+            impact: 4,
+            mitigation: 'Kraven på baseline och prognos skrivs in innan testet körs.',
+            whysChain: '1. Varför svårt att se verklig effekt? -> Baseline saknades. 2. Grundorsak -> Mätvärde definierades först efteråt.',
+            linkedItem: 'Hypothesis-to-Milestone Traceability'
+          }
+        ],
+        redTeamItems: [
+          {
+            id: 'rtm_1',
+            nodeId: 'nd_2',
+            targetName: 'Antagande: Tydlig variabel ger renare A/B-beslut',
+            counterargument: 'En mycket funktionsrik studio kan kännas överväldigande om man bara vill fånga en snabb idé på 15 sekunder.',
+            blindSpot: 'Snabb-inmatning under hög kreativ fart vs. djup analys i samma gränssnitt.',
+            why1: 'Varför kan användaren tveka vid teststart?',
+            why2: 'För att formulera en strikt variabel tar tid i startskedet.',
+            why3: 'Grundorsak: Saknad snabb-mall när idén är färsk.',
+            likelihood: 3,
+            impact: 4,
+            severity: 12,
+            mitigationSteps: [
+              'Sätt en 10-minuters tidsbox för att formulera och testa en enda variabel.',
+              'Koppla en konkret kontrollpunkt i grafen före vidare bygge.'
+            ]
+          },
+          {
+            id: 'rtm_2',
+            nodeId: 'nd_3',
+            targetName: 'Risk: För många fält sänker tempot',
+            counterargument: 'Subjektiva skattningar kan ge sken av precision om man inte testar i verkligheten.',
+            blindSpot: 'Att behandla uppskattade poäng som fakta i stället för hypoteser.',
+            why1: 'Varför uppstår friktion i fältinmatning?',
+            why2: 'För många valfria fält syns samtidigt.',
+            why3: 'Grundorsak: Avsaknad av progressiv fördjupning.',
+            likelihood: 4,
+            impact: 4,
+            severity: 16,
+            mitigationSteps: [
+              'Inför hård stoppregel för nya fält utan bevisat mätvärde.',
+              'Verifiera med ett litet A/B-test innan full implementation.'
+            ]
+          }
+        ],
+        tradeOffs: [
+          {
+            id: 'tof_1',
+            goalA: 'Snabbhet (Speed to Prototype)',
+            goalB: 'Djup & Kvalitet (Depth & Rigor)',
+            scoreA: 4,
+            scoreB: 5,
+            compromiseRule: 'Bygg en 20-minuters kärnprototyp först, mät utfallet, och fördjupa därefter i nästa steg.'
+          },
+          {
+            id: 'tof_2',
+            goalA: 'Nyhet / Utforskande (Novelty)',
+            goalB: 'Låg risk / Stabilitet (Low Risk)',
+            scoreA: 4,
+            scoreB: 4,
+            compromiseRule: 'Isolera den nya variabeln i ett avgränsat experiment medan kärnsystemet hålls stabilt.'
+          }
+        ],
+        milestones: [
+          {
+            id: 'ms_1',
+            title: '4-Axis Remix & Idea Pipeline Engine',
+            project: 'MEMINI OMEGA MAX',
+            status: 'Shipped / Skeppad',
+            metricName: 'Tid från idé till testbar hypotes',
+            baselineVal: 25,
+            currentVal: 7,
+            targetVal: 8,
+            forecastVal: 8,
+            actualVal: 7,
+            unit: 'min',
+            friction: 2,
+            blockerNote: 'Ingen blockering',
+            shippedProof: 'Skickar idéer direkt till Matris, Graf, Milstolpe, Experiment eller Jämförelse.'
+          },
+          {
+            id: 'ms_2',
+            title: 'Red Team, Pareto & Forecast Accuracy',
+            project: 'MEMINI OMEGA MAX',
+            status: 'Shipped / Skeppad',
+            metricName: 'Prognosavvikelse i leveransestimat',
+            baselineVal: 40,
+            currentVal: 12,
+            targetVal: 15,
+            forecastVal: 15,
+            actualVal: 12,
+            unit: '% avvikelse',
+            friction: 2,
+            blockerNote: 'Kräver konsekvent ifylld prognos före start',
+            shippedProof: 'Visar träffsäkerhet på varje milstolpe samt Red Team och avvägningskort.'
+          },
+          {
+            id: 'ms_3',
+            title: 'Sprint Timer with Delta & Chime',
+            project: 'Focus & Craft Lab',
+            status: 'In Progress / Pågår',
+            metricName: 'Fokusnivå efter sprintpass',
+            baselineVal: 3.0,
+            currentVal: 4.5,
+            targetVal: 4.5,
+            forecastVal: 4.2,
+            actualVal: 4.5,
+            unit: '/5',
+            friction: 1,
+            blockerNote: 'Testar ljudsignal i olika webbläsare',
+            shippedProof: 'Sparar energi- och fokusdelta före/efter varje pass.'
+          }
+        ],
+        sprint: {
+          phase: 'work',
+          workMinutes: 25,
+          breakMinutes: 5,
+          elapsedSeconds: 0,
+          running: false,
+          soundEnabled: true,
+          focusTask: 'Bygga och verifiera MEMINI STUDIO OMEGA MAX',
+          energyBefore: 3,
+          focusBefore: 3,
+          sessions: [
+            {
+              id: 'ses_1',
+              phase: 'work',
+              durationMin: 25,
+              task: 'Red Team, Pareto & prognosnoggrannhet',
+              energyBefore: 3,
+              energyAfter: 4,
+              focusBefore: 3,
+              focusAfter: 5,
+              completedAt: now - 2.5 * hr
+            },
+            {
+              id: 'ses_2',
+              phase: 'work',
+              durationMin: 25,
+              task: 'Öppna forskningsfrågor & trendjämförelse',
+              energyBefore: 4,
+              energyAfter: 4,
+              focusBefore: 4,
+              focusAfter: 5,
+              completedAt: now - 1 * hr
+            }
+          ]
+        },
+        researchItems: [
+          {
+            id: 'res_1',
+            title: 'Forecast vs. Actual Calibration',
+            hypothesis: 'Att följa prognos mot faktiskt utfall per milstolpe förbättrar framtida planering.',
+            method: 'Jämförde estimerad och faktisk insats/tid över flera delmål.',
+            finding: 'Tydlig prognos-vs-utfall-spårning minskade systematisk under- eller överskattning.',
+            confidence: 'High',
+            strength: 5,
+            feasibility: 5,
+            riskCost: 5,
+            status: 'Verified / Verifierad',
+            sourceRef: 'OMEGA Calibration Study Note #04',
+            quote: 'Det som mäts mot prognos blir tydligt; det som bara gissas glöms bort.',
+            openQuestions: 'Hur påverkar kortare sprintar (15m vs 25m) träffsäkerheten vid komplexa problem?',
+            tags: ['calibration', 'forecast', 'evidence'],
+            linkedIdea: 'Red Team & Pareto Trade-Off Radar'
+          },
+          {
+            id: 'res_2',
+            title: 'Structured Counterarguments Before Building',
+            hypothesis: 'Att formulera starkaste motargumentet innan kod/bygge avslöjar dolda antaganden.',
+            method: 'Genomförde Red Team-genomgång på idé- och arkitekturval.',
+            finding: 'Lyfte fram gränssnitts- och antaganderisker tidigt utan att bromsa idéskapandet.',
+            confidence: 'Medium',
+            strength: 4,
+            feasibility: 5,
+            riskCost: 4,
+            status: 'In Review / Granskas',
+            sourceRef: 'Adversarial Design & Red Team Synthesis',
+            quote: 'Ett bra motargument sparar timmar av arbete i fel riktning.',
+            openQuestions: 'Vilken struktur på motargument ger bäst insikt utan att skapa tvekan?',
+            tags: ['red-team', 'counterargument', 'thinking'],
+            linkedIdea: 'Hypothesis-to-Milestone Traceability'
+          }
+        ],
+        experiments: [
+          {
+            id: 'exp_1',
+            name: 'A/B: Tidsboxad 25m sprint vs. öppet pass',
+            hypothesis: '25-minuters sprint med förvalt mål ger högre slutförandegrad.',
+            variableChanged: '25m tidsbox + definierat fokusmål',
+            baselineMetric: 60,
+            resultMetric: 86,
+            unit: '% slutfört',
+            decision: 'Keep',
+            openQuestion: 'Hur ser kurvan ut efter fyra på varandra följande 25m-pass?',
+            notes: 'Behåll som standardarbetsläge.',
+            createdAt: now - 3 * hr
+          },
+          {
+            id: 'exp_2',
+            name: 'A/B: Red Team-kort före matrisbeslut',
+            hypothesis: 'Att lista motargument och blinda fläckar höjer beslutskvaliteten.',
+            variableChanged: 'Obligatoriskt motargument före val',
+            baselineMetric: 3.1,
+            resultMetric: 4.4,
+            unit: 'kvalitetspoäng (1-5)',
+            decision: 'Adjust',
+            openQuestion: 'Behövs ett kortare läge för små vardagsbeslut?',
+            notes: 'Justera så man kan välja mellan snabb och djup Red Team-check.',
+            createdAt: now - 1.5 * hr
+          }
+        ],
+        habits: [
+          {
+            id: 'hab_1',
+            name: 'Shipped prototypes / Skeppade prototyper',
+            cadence: 'Weekly / Vecka',
+            unit: 'prototyper',
+            target: 4,
+            actual: 5,
+            prevActual: 3,
+            weekSprintBaseline: 2,
+            weekSprintCurrent: 5,
+            energyBefore: 3,
+            energyAfter: 4,
+            focusBefore: 3,
+            focusAfter: 5
+          },
+          {
+            id: 'hab_2',
+            name: 'Tested hypotheses / Testade hypoteser',
+            cadence: 'Weekly / Vecka',
+            unit: 'hypoteser',
+            target: 5,
+            actual: 6,
+            prevActual: 4,
+            weekSprintBaseline: 3,
+            weekSprintCurrent: 6,
+            energyBefore: 3,
+            energyAfter: 4,
+            focusBefore: 4,
+            focusAfter: 5
+          },
+          {
+            id: 'hab_3',
+            name: 'Focus sprints / Fokussprintar',
+            cadence: 'Daily / Dagligen',
+            unit: 'pass',
+            target: 4,
+            actual: 4,
+            prevActual: 3,
+            weekSprintBaseline: 2,
+            weekSprintCurrent: 4,
+            energyBefore: 3,
+            energyAfter: 4,
+            focusBefore: 3,
+            focusAfter: 4
+          }
+        ],
+        retrospectives: [
+          {
+            id: 'ret_1',
+            keep: 'Direkt koppling mellan hypoteser, motargument, experiment och milstolpar.',
+            drop: 'Otydliga uppskattningar utan prognos-vs-utfall-uppföljning.',
+            tryItem: 'Jämför alltid tre poster sida vid sida i Compare-fliken inför större val.',
+            surprises: 'Pareto- och motargumentskorten avslöjade snabba förbättringar med låg insats.',
+            nextExperiment: 'Testa 3 sprintar med tydlig prognos före start och mät träffsäkerheten.',
+            createdAt: now - 50 * 60 * 1000
+          }
+        ],
+        compare: {
+          category: 'ideas',
+          selectedIds: ['spk_1', 'spk_2', 'spk_3'],
+          pendingRestoreData: null
+        }
+      };
+    }
+
+    function normalizeState(raw) {
+      const seed = createSeedState();
+      const src = raw && typeof raw === 'object' ? raw : {};
+
+      const sparks = Array.isArray(src.sparks) && src.sparks.length
+        ? src.sparks.map((s) => ({
+            ...seed.sparks[0],
+            ...s,
+            energy: Number(s.energy ?? 3),
+            impact: Number(s.impact ?? 3),
+            novelty: Number(s.novelty ?? 3),
+            effort: Number(s.effort ?? 3)
+          }))
+        : seed.sparks;
+
+      const mindRaw = src.mind && typeof src.mind === 'object' ? src.mind : {};
+      const nodes = Array.isArray(mindRaw.nodes) && mindRaw.nodes.length ? mindRaw.nodes : seed.mind.nodes;
+      const edges = Array.isArray(mindRaw.edges) ? mindRaw.edges : seed.mind.edges;
+
+      const paretoRaw = src.pareto && typeof src.pareto === 'object' ? src.pareto : {};
+      const candidates = Array.isArray(paretoRaw.candidates) && paretoRaw.candidates.length
+        ? paretoRaw.candidates.map((c) => ({
+            ...seed.pareto.candidates[0],
+            ...c,
+            impact: Number(c.impact ?? 3),
+            effort: Number(c.effort ?? 3),
+            speed: Number(c.speed ?? 3),
+            risk: Number(c.risk ?? 3),
+            novelty: Number(c.novelty ?? 3)
+          }))
+        : seed.pareto.candidates;
+
+      const matrixRaw = src.matrix && typeof src.matrix === 'object' ? src.matrix : {};
+      const criteria = Array.isArray(matrixRaw.criteria) && matrixRaw.criteria.length
+        ? matrixRaw.criteria
+        : seed.matrix.criteria;
+      const weights = { ...seed.matrix.weights, ...(matrixRaw.weights || {}) };
+      const options = Array.isArray(matrixRaw.options) && matrixRaw.options.length
+        ? matrixRaw.options.map((o) => ({
+            ...o,
+            scores: { impact: 3, novelty: 3, feasibility: 3, speed: 3, lowRisk: 3, ...(o.scores || {}) }
+          }))
+        : seed.matrix.options;
+
+      const milestones = Array.isArray(src.milestones) && src.milestones.length
+        ? src.milestones.map((m) => ({
+            ...seed.milestones[0],
+            ...m,
+            baselineVal: Number(m.baselineVal ?? 0),
+            currentVal: Number(m.currentVal ?? 0),
+            targetVal: Number(m.targetVal ?? 10),
+            forecastVal: Number(m.forecastVal ?? m.targetVal ?? 10),
+            actualVal: Number(m.actualVal ?? m.currentVal ?? 0),
+            friction: Number(m.friction ?? 2)
+          }))
+        : seed.milestones;
+
+      const sprintRaw = src.sprint && typeof src.sprint === 'object' ? src.sprint : {};
+
+      return {
+        ...seed,
+        ...src,
+        lang: src.lang === 'en' ? 'en' : 'sv',
+        activeMode: MODES.some((m) => m.id === src.activeMode) ? src.activeMode : seed.activeMode,
+        sparks,
+        remixes: Array.isArray(src.remixes) ? src.remixes : seed.remixes,
+        mind: {
+          ...seed.mind,
+          ...mindRaw,
+          nodes,
+          edges,
+          zoom: Math.min(1.5, Math.max(0.65, Number(mindRaw.zoom ?? 1))),
+          selectedNodeId: nodes.some((n) => n.id === mindRaw.selectedNodeId)
+            ? mindRaw.selectedNodeId
+            : (nodes[0]?.id || null),
+          linkFromId: nodes.some((n) => n.id === mindRaw.linkFromId) ? mindRaw.linkFromId : null
+        },
+        pareto: {
+          ...seed.pareto,
+          ...paretoRaw,
+          weightX: Math.max(0.2, Math.min(3.0, Number(paretoRaw.weightX ?? 1.0))),
+          weightY: Math.max(0.2, Math.min(3.0, Number(paretoRaw.weightY ?? 1.4))),
+          candidates
+        },
+        matrix: {
+          ...seed.matrix,
+          ...matrixRaw,
+          criteria,
+          weights,
+          options,
+          snapshots: Array.isArray(matrixRaw.snapshots) ? matrixRaw.snapshots : seed.matrix.snapshots
+        },
+        risks: Array.isArray(src.risks) ? src.risks : seed.risks,
+        redTeamItems: Array.isArray(src.redTeamItems) ? src.redTeamItems : seed.redTeamItems,
+        tradeOffs: Array.isArray(src.tradeOffs) ? src.tradeOffs : seed.tradeOffs,
+        milestones,
+        sprint: {
+          ...seed.sprint,
+          ...sprintRaw,
+          running: false,
+          soundEnabled: sprintRaw.soundEnabled !== false,
+          sessions: Array.isArray(sprintRaw.sessions) ? sprintRaw.sessions : seed.sprint.sessions
+        },
+        researchItems: Array.isArray(src.researchItems) ? src.researchItems : seed.researchItems,
+        experiments: Array.isArray(src.experiments) ? src.experiments : seed.experiments,
+        habits: Array.isArray(src.habits) ? src.habits : seed.habits,
+        retrospectives: Array.isArray(src.retrospectives) ? src.retrospectives : seed.retrospectives,
+        compare: {
+          ...seed.compare,
+          ...(src.compare || {}),
+          selectedIds: Array.isArray(src.compare?.selectedIds) ? src.compare.selectedIds : seed.compare.selectedIds,
+          pendingRestoreData: null
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of FALLBACK_KEYS) {
+            const old = localStorage.getItem(k);
+            if (old) {
+              raw = old;
+              break;
+            }
+          }
+        }
+        if (!raw) return createSeedState();
+        return normalizeState(JSON.parse(raw));
+      } catch (err) {
+        console.warn('Error loading state, falling back to seed:', err);
+        return createSeedState();
+      }
+    }
+
+    const undoRedo = {
+      undoStack: [],
+      redoStack: []
+    };
+
+    function snapshotState(s) {
+      const copy = JSON.parse(JSON.stringify(s));
+      if (copy.sprint) copy.sprint.running = false;
+      if (copy.compare) copy.compare.pendingRestoreData = null;
+      return copy;
+    }
+
+    function pushUndo() {
+      undoRedo.undoStack.push(snapshotState(state));
+      if (undoRedo.undoStack.length > MAX_UNDO_STACK) {
+        undoRedo.undoStack.shift();
+      }
+      undoRedo.redoStack = [];
+    }
+
+    function performUndo() {
+      if (!undoRedo.undoStack.length) {
+        showToast('Inget att ångra / Nothing to undo.', 'info');
+        return;
+      }
+      stopSprintTimerInterval();
+      undoRedo.redoStack.push(snapshotState(state));
+      state = normalizeState(undoRedo.undoStack.pop());
+      saveStateOnly();
+      render();
+      showToast('Ångrade senaste steg / Undid action.', 'info');
+    }
+
+    function performRedo() {
+      if (!undoRedo.redoStack.length) {
+        showToast('Inget att göra om / Nothing to redo.', 'info');
+        return;
+      }
+      stopSprintTimerInterval();
+      undoRedo.undoStack.push(snapshotState(state));
+      state = normalizeState(undoRedo.redoStack.pop());
+      saveStateOnly();
+      render();
+      showToast('Gjorde om steg / Redid action.', 'info');
+    }
+
+    let state = loadState();
+
+    const uiState = {
+      ideaSearch: '',
+      ideaStatusFilter: 'ALL',
+      ideaSort: 'newest',
+      researchSearch: '',
+      researchConfidenceFilter: 'ALL',
+      milestoneSearch: '',
+      milestoneStatusFilter: 'ALL',
+      draggingNodeId: null,
+      dragOffsetX: 0,
+      dragOffsetY: 0,
+      panningStage: false,
+      panStartX: 0,
+      panStartY: 0,
+      panOriginX: 0,
+      panOriginY: 0
+    };
+
+    let sprintTimerId = null;
+
+    function stopSprintTimerInterval() {
+      if (sprintTimerId !== null) {
+        clearInterval(sprintTimerId);
+        sprintTimerId = null;
+      }
+    }
+
+    function playChime() {
+      if (!state.sprint.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.36);
+        });
+      } catch (_) {
+        // Safe fallback when Web Audio is unavailable
+      }
+    }
+
+    function saveStateOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotState(state)));
+      } catch (err) {
+        showToast('Kunde inte spara till localStorage.', 'error');
+      }
+    }
+
+    function updateAndRender(toastMsg, toastTone = 'success') {
+      saveStateOnly();
+      render();
+      if (toastMsg) showToast(toastMsg, toastTone);
+    }
+
+    function showToast(message, tone = 'info') {
+      const root = document.getElementById('toast-root');
+      if (!root) return;
+      const el = document.createElement('div');
+      const colors = {
+        info: 'background:#1c1917;color:#faf7f2;border:1px solid #44403c;',
+        success: 'background:#065f46;color:#ecfdf5;border:1px solid #10b981;',
+        warn: 'background:#92400e;color:#fffbeb;border:1px solid #f59e0b;',
+        error: 'background:#9f1239;color:#fff1f2;border:1px solid #f43f5e;'
+      };
+      el.className = 'toast-item';
+      el.style.cssText = colors[tone] || colors.info;
+      el.textContent = message;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 180ms ease';
+        setTimeout(() => el.remove(), 200);
+      }, 2800);
+    }
+
+    function switchMode(modeId) {
+      if (!MODES.some((m) => m.id === modeId)) return;
+      state.activeMode = modeId;
+      saveStateOnly();
+      render();
+    }
+
+    // =========================================================================
+    // 1. IDEATE ACTIONS
+    // =========================================================================
+    function createIdeaCard({ title, tag, status, domain, constraint, audience, mechanic, energy, impact, novelty, effort, thought }) {
+      const cleanTitle = (title || '').trim();
+      const cleanThought = (thought || '').trim();
+      if (!cleanTitle && !cleanThought) {
+        showToast('Skriv en titel eller beskrivning / Enter a title or description.', 'warn');
+        return;
+      }
+      pushUndo();
+      const item = {
+        id: uid('spk'),
+        title: cleanTitle || cleanThought.slice(0, 68),
+        tag: (tag || 'Idea / Idé').trim(),
+        status: IDEA_STATUSES.includes(status) ? status : IDEA_STATUSES[0],
+        domain: domain || REMIX_AXES.domains[0],
+        constraint: constraint || REMIX_AXES.constraints[0],
+        audience: audience || REMIX_AXES.audiences[0],
+        mechanic: mechanic || REMIX_AXES.mechanics[0],
+        energy: Math.min(5, Math.max(1, Number(energy) || 4)),
+        impact: Math.min(5, Math.max(1, Number(impact) || 4)),
+        novelty: Math.min(5, Math.max(1, Number(novelty) || 4)),
+        effort: Math.min(5, Math.max(1, Number(effort) || 2)),
+        thought: cleanThought || cleanTitle,
+        createdAt: Date.now()
+      };
+      state.sparks.unshift(item);
+      updateAndRender('Ny idégnista sparad / Idea spark saved!', 'success');
+    }
+
+    function runRemixGenerator(domainVal, constraintVal, audienceVal, mechanicVal, randomizeAll = false) {
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const domain = randomizeAll ? pick(REMIX_AXES.domains) : (domainVal || pick(REMIX_AXES.domains));
+      const constraint = randomizeAll ? pick(REMIX_AXES.constraints) : (constraintVal || pick(REMIX_AXES.constraints));
+      const audience = randomizeAll ? pick(REMIX_AXES.audiences) : (audienceVal || pick(REMIX_AXES.audiences));
+      const mechanic = randomizeAll ? pick(REMIX_AXES.mechanics) : (mechanicVal || pick(REMIX_AXES.mechanics));
+
+      const prompt = `För ${audience} i "${domain}" med mekaniken "${mechanic}" — regel: ${constraint}.`;
+      pushUndo();
+      state.remixes.unshift({
+        id: uid('rmx'),
+        domain,
+        constraint,
+        audience,
+        mechanic,
+        prompt,
+        createdAt: Date.now()
+      });
+      if (state.remixes.length > 25) state.remixes.pop();
+      updateAndRender('Ny 4-axlig remix skapad / New 4-axis remix created!', 'success');
+    }
+
+    function ideaPromoteToCompare(ideaId) {
+      const spk = state.sparks.find((s) => s.id === ideaId);
+      if (!spk) return;
+      pushUndo();
+      state.compare.category = 'ideas';
+      if (!state.compare.selectedIds.includes(spk.id)) {
+        if (state.compare.selectedIds.length >= 3) state.compare.selectedIds.shift();
+        state.compare.selectedIds.push(spk.id);
+      }
+      state.activeMode = 'compare';
+      updateAndRender(`"${spk.title}" skickad till Compare / Jämför!`, 'success');
+    }
+
+    function ideaPromoteToGraph(ideaId) {
+      const spk = state.sparks.find((s) => s.id === ideaId);
+      if (!spk) return;
+      pushUndo();
+      const idx = state.mind.nodes.length;
+      const newNode = {
+        id: uid('nd'),
+        text: spk.title,
+        type: 'Idea',
+        x: 50 + ((idx * 60) % 440),
+        y: 55 + ((idx * 48) % 240)
+      };
+      state.mind.nodes.push(newNode);
+      if (state.mind.selectedNodeId && state.mind.selectedNodeId !== newNode.id) {
+        state.mind.edges.push({ id: uid('ed'), from: state.mind.selectedNodeId, to: newNode.id });
+      }
+      state.mind.selectedNodeId = newNode.id;
+      state.activeMode = 'think';
+      updateAndRender(`"${spk.title}" kopplad i kunskapsgrafen!`, 'success');
+    }
+
+    function ideaPromoteToMilestone(ideaId) {
+      const spk = state.sparks.find((s) => s.id === ideaId);
+      if (!spk) return;
+      pushUndo();
+      state.milestones.unshift({
+        id: uid('ms'),
+        title: `Bygg: ${spk.title}`,
+        project: spk.domain,
+        status: MILESTONE_STATUSES[0],
+        metricName: 'Verifierade steg / Verified steps',
+        baselineVal: 0,
+        currentVal: 0,
+        targetVal: Math.max(3, spk.impact),
+        forecastVal: Math.max(2, spk.effort),
+        actualVal: 0,
+        unit: 'steg',
+        friction: Math.min(5, Math.max(1, spk.effort)),
+        blockerNote: 'Ny byggmilstolpe från idé',
+        shippedProof: `Skapad från idé: ${spk.thought}`
+      });
+      state.activeMode = 'build';
+      updateAndRender(`Byggmilstolpe skapad från "${spk.title}"!`, 'success');
+    }
+
+    // =========================================================================
+    // 2. THINK & MAP ACTIONS
+    // =========================================================================
+    function t(key) {
+      const pack = I18N[state.lang] || I18N.sv;
+      return pack[key] || I18N.sv[key] || key;
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'sv' : 'en';
+      saveStateOnly();
+      render();
+      showToast(state.lang === 'en' ? 'Switched to English (EN).' : 'Bytte till svenska (SE).', 'info');
+    }
+
+    function addGraphNode(text, type) {
+      const clean = (text || '').trim() || (state.lang === 'en' ? 'New node' : 'Ny nod');
+      const validType = NODE_TYPES.includes(type) ? type : 'Idea';
+      pushUndo();
+      const idx = state.mind.nodes.length;
+      const node = {
+        id: uid('nd'),
+        text: clean,
+        type: validType,
+        x: (70 + ((idx * 64) % 420) - state.mind.panX) / state.mind.zoom,
+        y: (65 + ((idx * 52) % 230) - state.mind.panY) / state.mind.zoom
+      };
+      state.mind.nodes.push(node);
+      state.mind.selectedNodeId = node.id;
+      updateAndRender(state.lang === 'en' ? 'Node added to graph!' : 'Nod tillagd i grafen!', 'success');
+    }
+
+    function saveSelectedGraphNode(nodeId, text, type) {
+      const nd = state.mind.nodes.find((n) => n.id === nodeId);
+      if (!nd) return;
+      pushUndo();
+      if ((text || '').trim()) nd.text = text.trim();
+      if (NODE_TYPES.includes(type)) nd.type = type;
+      updateAndRender(state.lang === 'en' ? 'Node updated!' : 'Nod uppdaterad!', 'success');
+    }
+
+    function deleteGraphNode(nodeId) {
+      pushUndo();
+      state.mind.nodes = state.mind.nodes.filter((n) => n.id !== nodeId);
+      state.mind.edges = state.mind.edges.filter((e) => e.from !== nodeId && e.to !== nodeId);
+      if (state.mind.selectedNodeId === nodeId) {
+        state.mind.selectedNodeId = state.mind.nodes[0]?.id || null;
+      }
+      if (state.mind.linkFromId === nodeId) {
+        state.mind.linkFromId = null;
+      }
+      updateAndRender(state.lang === 'en' ? 'Node removed.' : 'Nod borttagen.', 'info');
+    }
+
+    function handleGraphLinkClick(targetNodeId) {
+      const src = state.mind.linkFromId;
+      if (!src) {
+        state.mind.linkFromId = targetNodeId;
+        render();
+        showToast(state.lang === 'en' ? 'Select a target node to toggle a directed link.' : 'Välj en målnod för att skapa eller ta bort riktad länk.', 'info');
+        return;
+      }
+      if (src === targetNodeId) {
+        state.mind.linkFromId = null;
+        render();
+        return;
+      }
+      pushUndo();
+      const idx = state.mind.edges.findIndex((e) => e.from === src && e.to === targetNodeId);
+      if (idx >= 0) {
+        state.mind.edges.splice(idx, 1);
+        state.mind.linkFromId = null;
+        updateAndRender(state.lang === 'en' ? 'Directed link removed.' : 'Riktad koppling borttagen.', 'info');
+      } else {
+        state.mind.edges.push({ id: uid('ed'), from: src, to: targetNodeId });
+        state.mind.linkFromId = null;
+        updateAndRender(state.lang === 'en' ? 'Directed link created!' : 'Riktad koppling skapad!', 'success');
+      }
+    }
+
+    function analyzeNodeBlindSpots(node, incoming, outgoing, nodeLookup) {
+      const spots = [];
+      if (!node) return spots;
+      if (node.type === 'Assumption') {
+        spots.push(state.lang === 'en'
+          ? 'Unverified assumption: define a falsifiable test before scaling.'
+          : 'Otestat antagande: definiera ett falsifierbart test innan uppskalning.');
+      }
+      if (node.type === 'Idea' && !outgoing.some((e) => nodeLookup[e.to]?.type === 'Risk')) {
+        spots.push(state.lang === 'en'
+          ? 'No outgoing Risk node linked to this Idea yet.'
+          : 'Ingen utgående Risk-nod kopplad till denna idé ännu.');
+      }
+      if (node.type === 'Milestone' && !incoming.some((e) => nodeLookup[e.from]?.type === 'Evidence')) {
+        spots.push(state.lang === 'en'
+          ? 'Milestone lacks an incoming Evidence dependency.'
+          : 'Milstolpen saknar inkommande Bevis-/Evidence-beroende.');
+      }
+      if (incoming.length === 0) {
+        spots.push(state.lang === 'en'
+          ? 'Root node with zero upstream inputs/assumptions.'
+          : 'Rotnod utan inkommande indata eller antaganden.');
+      }
+      if (outgoing.length === 0) {
+        spots.push(state.lang === 'en'
+          ? 'Dead-end node with no downstream impact links.'
+          : 'Slutnod utan nedströms effekt- eller riskkopplingar.');
+      }
+      return spots;
+    }
+
+    function computeParetoAnalysis() {
+      const axX = state.pareto.axisX || 'effort';
+      const axY = state.pareto.axisY || 'impact';
+      const wX = Number(state.pareto.weightX || 1);
+      const wY = Number(state.pareto.weightY || 1);
+
+      const isLowerBetter = (axisKey) => axisKey === 'effort' || axisKey === 'risk';
+      const normForFrontier = (val, axisKey) => {
+        const v = Number(val ?? 3);
+        return isLowerBetter(axisKey) ? (6 - v) : v;
+      };
+
+      const enriched = state.pareto.candidates.map((c) => {
+        const xVal = Number(c[axX] ?? 3);
+        const yVal = Number(c[axY] ?? 3);
+        const xOpt = normForFrontier(xVal, axX);
+        const yOpt = normForFrontier(yVal, axY);
+        const weightedIndex = Number((((xOpt * wX) + (yOpt * wY)) / (wX + wY)).toFixed(2));
+        return { ...c, xVal, yVal, xOpt, yOpt, weightedIndex, isFrontier: false };
+      });
+
+      enriched.forEach((cand, i) => {
+        const dominated = enriched.some((other, j) => {
+          if (i === j) return false;
+          const noWorse = other.xOpt >= cand.xOpt && other.yOpt >= cand.yOpt;
+          const strictlyBetter = other.xOpt > cand.xOpt || other.yOpt > cand.yOpt;
+          return noWorse && strictlyBetter;
+        });
+        cand.isFrontier = !dominated;
+      });
+
+      const frontierSorted = enriched
+        .filter((c) => c.isFrontier)
+        .sort((a, b) => a.xVal - b.xVal);
+
+      return { items: enriched, frontierSorted };
+    }
+
+    function synthesizeMitigations(targetName, counterargument, blindSpot, why3, severity) {
+      const cleanTarget = (targetName || 'detta val').trim();
+      const cleanWhy = (why3 || blindSpot || 'otestat antagande').trim();
+      const sev = Number(severity || 12);
+      const steps = [
+        state.lang === 'en'
+          ? `Run a time-boxed spike (<30m) testing "${cleanWhy}" on "${cleanTarget}" before full commitment.`
+          : `Kör en tidsboxad testspike (<30 min) som prövar "${cleanWhy}" kring "${cleanTarget}" innan full satsning.`,
+        state.lang === 'en'
+          ? `Define a clear stop/rollback metric and pre-commit threshold for severity ${sev}/25.`
+          : `Sätt ett tydligt stopp-/återställningskriterium och tröskelvärde för sårbarhet ${sev}/25.`
+      ];
+      if (counterargument && counterargument.trim()) {
+        steps.push(
+          state.lang === 'en'
+            ? `Directly address objection ("${counterargument.trim().slice(0, 65)}") with an observable A/B check.`
+            : `Bemöt invändningen ("${counterargument.trim().slice(0, 65)}") med ett mätbart A/B-utfall.`
+        );
+      }
+      return steps;
+    }
+
+    function addRedTeamNodeLinked({ nodeId, counterargument, blindSpot, why1, why2, why3, likelihood, impact, mitigationText }) {
+      const cleanArg = (counterargument || '').trim();
+      if (!cleanArg) {
+        showToast(state.lang === 'en' ? 'Enter a counterargument first.' : 'Skriv ett motargument först.', 'warn');
+        return;
+      }
+      const linkedNode = state.mind.nodes.find((n) => n.id === nodeId) || state.mind.nodes[0] || null;
+      const lik = Math.min(5, Math.max(1, Number(likelihood) || 3));
+      const imp = Math.min(5, Math.max(1, Number(impact) || 4));
+      const sev = lik * imp;
+      const cleanWhy3 = (why3 || '').trim() || (blindSpot || '').trim() || 'Otestad grundorsak';
+
+      const autoSteps = synthesizeMitigations(
+        linkedNode ? linkedNode.text : 'Nod',
+        cleanArg,
+        blindSpot,
+        cleanWhy3,
+        sev
+      );
+      const customSteps = (mitigationText || '')
+        .split(/\n|;/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      pushUndo();
+      state.redTeamItems.unshift({
+        id: uid('rtm'),
+        nodeId: linkedNode ? linkedNode.id : null,
+        targetName: linkedNode ? `${linkedNode.type}: ${linkedNode.text}` : 'Grafnod',
+        counterargument: cleanArg,
+        blindSpot: (blindSpot || '').trim() || 'Otestat antagande i kedjan.',
+        why1: (why1 || '').trim() || 'Varför uppstår sårbarheten?',
+        why2: (why2 || '').trim() || 'Vilket mellanliggande hinder förstärker den?',
+        why3: cleanWhy3,
+        likelihood: lik,
+        impact: imp,
+        severity: sev,
+        mitigationSteps: customSteps.length ? customSteps : autoSteps
+      });
+
+      if (linkedNode) {
+        const riskNode = {
+          id: uid('nd'),
+          text: `Risk (${sev}/25): ${cleanArg.slice(0, 48)}`,
+          type: 'Risk',
+          x: Math.min(620, linkedNode.x + 195),
+          y: Math.min(340, linkedNode.y + 52)
+        };
+        state.mind.nodes.push(riskNode);
+        state.mind.edges.push({ id: uid('ed'), from: linkedNode.id, to: riskNode.id });
+        state.mind.selectedNodeId = riskNode.id;
+      }
+
+      updateAndRender(
+        state.lang === 'en'
+          ? `Red Team + 5-Whys saved (Severity ${sev}/25) & linked in graph!`
+          : `Red Team + 5 Whys sparat (Sårbarhet ${sev}/25) & kopplat i grafen!`,
+        'success'
+      );
+    }
+
+    function saveSelectedGraphNode(nodeId, text, type) {
+      const nd = state.mind.nodes.find((n) => n.id === nodeId);
+      if (!nd) return;
+      pushUndo();
+      if ((text || '').trim()) nd.text = text.trim();
+      if (NODE_TYPES.includes(type)) nd.type = type;
+      updateAndRender('Nod uppdaterad!', 'success');
+    }
+
+    function deleteGraphNode(nodeId) {
+      pushUndo();
+      state.mind.nodes = state.mind.nodes.filter((n) => n.id !== nodeId);
+      state.mind.edges = state.mind.edges.filter((e) => e.from !== nodeId && e.to !== nodeId);
+      if (state.mind.selectedNodeId === nodeId) {
+        state.mind.selectedNodeId = state.mind.nodes[0]?.id || null;
+      }
+      if (state.mind.linkFromId === nodeId) {
+        state.mind.linkFromId = null;
+      }
+      updateAndRender('Nod borttagen.', 'info');
+    }
+
+    function handleGraphLinkClick(targetNodeId) {
+      const src = state.mind.linkFromId;
+      if (!src) {
+        state.mind.linkFromId = targetNodeId;
+        render();
+        showToast('Välj en målnod för att skapa eller ta bort riktad länk.', 'info');
+        return;
+      }
+      if (src === targetNodeId) {
+        state.mind.linkFromId = null;
+        render();
+        return;
+      }
+      pushUndo();
+      const idx = state.mind.edges.findIndex((e) => e.from === src && e.to === targetNodeId);
+      if (idx >= 0) {
+        state.mind.edges.splice(idx, 1);
+        state.mind.linkFromId = null;
+        updateAndRender('Riktad koppling borttagen.', 'info');
+      } else {
+        state.mind.edges.push({ id: uid('ed'), from: src, to: targetNodeId });
+        state.mind.linkFromId = null;
+        updateAndRender('Riktad koppling skapad!', 'success');
+      }
+    }
+
+    function getEffectiveMatrixWeights() {
+      const base = { ...state.matrix.weights };
+      const shift = Number(state.matrix.scenarioShift || 0);
+      base.impact = Math.max(0.2, Number((Number(base.impact || 1) + shift).toFixed(2)));
+      base.speed = Math.max(0.2, Number((Number(base.speed || 1) - shift * 0.7).toFixed(2)));
+      return base;
+    }
+
+    function scoreMatrixOption(opt) {
+      const weights = getEffectiveMatrixWeights();
+      const criteria = state.matrix.criteria;
+      let wSum = 0;
+      let totalWeight = 0;
+      let rawSum = 0;
+      for (const c of criteria) {
+        const val = Number(opt.scores[c.key] ?? 3);
+        const w = Math.max(0.1, Number(weights[c.key] ?? 1));
+        rawSum += val;
+        wSum += val * w;
+        totalWeight += w;
+      }
+      return {
+        rawAvg: Number((rawSum / Math.max(1, criteria.length)).toFixed(2)),
+        weighted: Number((wSum / (totalWeight || 1)).toFixed(2))
+      };
+    }
+
+    function applyWeightProfile(profileKey) {
+      const prof = WEIGHT_PROFILES[profileKey];
+      if (!prof) return;
+      pushUndo();
+      state.matrix.activeProfile = profileKey;
+      state.matrix.weights = { ...prof.weights };
+      state.matrix.scenarioShift = 0;
+      updateAndRender(`Profil vald: ${prof.label}`, 'info');
+    }
+
+    function addCustomCriterion(label) {
+      const clean = (label || '').trim();
+      if (!clean) {
+        showToast('Skriv namn på kriteriet.', 'warn');
+        return;
+      }
+      const key = `c_${clean.toLowerCase().replace(/[^a-z0-9åäö]+/gi, '_')}_${Math.random().toString(36).slice(2, 5)}`;
+      pushUndo();
+      state.matrix.criteria.push({ key, label: clean });
+      state.matrix.weights[key] = 1.0;
+      state.matrix.options.forEach((opt) => {
+        opt.scores[key] = 3;
+      });
+      updateAndRender(`Kriterium "${clean}" tillagt!`, 'success');
+    }
+
+    function saveMatrixSnapshot(labelText) {
+      const ranked = state.matrix.options
+        .map((o) => ({ ...o, s: scoreMatrixOption(o) }))
+        .sort((a, b) => b.s.weighted - a.s.weighted);
+      const top = ranked[0];
+      pushUndo();
+      state.matrix.snapshots.unshift({
+        id: uid('snp'),
+        label: (labelText || '').trim() || `Snapshot (${state.matrix.activeProfile}, shift ${state.matrix.scenarioShift})`,
+        profile: state.matrix.activeProfile,
+        winnerName: top ? top.name : '—',
+        topScore: top ? top.s.weighted : 0,
+        createdAt: Date.now()
+      });
+      if (state.matrix.snapshots.length > 15) state.matrix.snapshots.pop();
+      updateAndRender('Scenario-snapshot sparad!', 'success');
+    }
+
+    function addRiskItem({ title, kind, likelihood, impact, mitigation, whysChain, linkedItem }) {
+      const clean = (title || '').trim();
+      if (!clean) {
+        showToast('Skriv en risk / ett scenario.', 'warn');
+        return;
+      }
+      pushUndo();
+      state.risks.unshift({
+        id: uid('rsk'),
+        title: clean,
+        kind: kind || 'Pre-Mortem',
+        likelihood: Math.min(5, Math.max(1, Number(likelihood) || 3)),
+        impact: Math.min(5, Math.max(1, Number(impact) || 3)),
+        mitigation: (mitigation || '').trim() || 'Lägg till kontrollpunkt.',
+        whysChain: (whysChain || '').trim() || 'Grundorsak under analys.',
+        linkedItem: (linkedItem || 'Generell').trim()
+      });
+      updateAndRender('Risk / 5 Whys sparad!', 'success');
+    }
+
+    function addRedTeamItem({ targetName, counterargument, blindSpot, severity, responsePlan }) {
+      const cleanArg = (counterargument || '').trim();
+      if (!cleanArg) {
+        showToast('Skriv det starkaste motargumentet / counterargument.', 'warn');
+        return;
+      }
+      pushUndo();
+      state.redTeamItems.unshift({
+        id: uid('rtm'),
+        targetName: (targetName || 'Aktivt val').trim(),
+        counterargument: cleanArg,
+        blindSpot: (blindSpot || '').trim() || 'Otestat antagande.',
+        severity: Math.min(5, Math.max(1, Number(severity) || 4)),
+        responsePlan: (responsePlan || '').trim() || 'Testa motargumentet i ett litet experiment.'
+      });
+      updateAndRender('Red Team-motargument sparat!', 'success');
+    }
+
+    function addTradeOffItem({ goalA, goalB, scoreA, scoreB, compromiseRule }) {
+      if (!(goalA || '').trim() || !(goalB || '').trim()) {
+        showToast('Ange båda mål i avvägningen / trade-off.', 'warn');
+        return;
+      }
+      pushUndo();
+      state.tradeOffs.unshift({
+        id: uid('tof'),
+        goalA: goalA.trim(),
+        goalB: goalB.trim(),
+        scoreA: Math.min(5, Math.max(1, Number(scoreA) || 4)),
+        scoreB: Math.min(5, Math.max(1, Number(scoreB) || 4)),
+        compromiseRule: (compromiseRule || '').trim() || 'Balansera med mätbara delsteg.'
+      });
+      updateAndRender('Avvägningskort / Pareto-post sparad!', 'success');
+    }
+
+    // =========================================================================
+    // 3. BUILD & MAKE ACTIONS
+    // =========================================================================
+    function addMilestoneItem({ title, project, status, metricName, baselineVal, currentVal, targetVal, forecastVal, actualVal, unit, friction, blockerNote, shippedProof }) {
+      const clean = (title || '').trim();
+      if (!clean) {
+        showToast('Skriv titel på milstolpen.', 'warn');
+        return;
+      }
+      pushUndo();
+      state.milestones.unshift({
+        id: uid('ms'),
+        title: clean,
+        project: (project || 'MEMINI OMEGA MAX').trim(),
+        status: MILESTONE_STATUSES.includes(status) ? status : MILESTONE_STATUSES[0],
+        metricName: (metricName || 'Framstegsmått').trim(),
+        baselineVal: Number(baselineVal ?? 0),
+        currentVal: Number(currentVal ?? 0),
+        targetVal: Number(targetVal ?? 10),
+        forecastVal: Number(forecastVal ?? targetVal ?? 10),
+        actualVal: Number(actualVal ?? currentVal ?? 0),
+        unit: (unit || 'enheter').trim(),
+        friction: Math.min(5, Math.max(1, Number(friction) || 2)),
+        blockerNote: (blockerNote || 'Ingen blockering').trim(),
+        shippedProof: (shippedProof || '').trim() || 'Loggad leverans.'
+      });
+      updateAndRender('Mätbar milstolpe sparad!', 'success');
+    }
+
+    function getSprintClockText() {
+      const sp = state.sprint;
+      const limitSec = (sp.phase === 'break' ? sp.breakMinutes : sp.workMinutes) * 60;
+      const rem = Math.max(0, limitSec - sp.elapsedSeconds);
+      const mins = Math.floor(rem / 60);
+      const secs = rem % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function finishAndLogSprint(reason = 'Sprint loggad') {
+      const sp = state.sprint;
+      const eAfter = Number(document.getElementById('sp-energy-after')?.value ?? sp.energyBefore);
+      const fAfter = Number(document.getElementById('sp-focus-after')?.value ?? sp.focusBefore);
+      const taskText = (document.getElementById('sp-task-input')?.value || sp.focusTask || 'Fokuspass').trim();
+      const mins = Math.max(1, Math.round((sp.elapsedSeconds || (sp.phase === 'break' ? sp.breakMinutes * 60 : sp.workMinutes * 60)) / 60));
+
+      pushUndo();
+      sp.sessions.unshift({
+        id: uid('ses'),
+        phase: sp.phase,
+        durationMin: mins,
+        task: taskText,
+        energyBefore: Number(sp.energyBefore),
+        energyAfter: eAfter,
+        focusBefore: Number(sp.focusBefore),
+        focusAfter: fAfter,
+        completedAt: Date.now()
+      });
+      if (sp.sessions.length > 35) sp.sessions.pop();
+      sp.energyBefore = eAfter;
+      sp.focusBefore = fAfter;
+      sp.focusTask = taskText;
+      sp.elapsedSeconds = 0;
+      sp.running = false;
+      stopSprintTimerInterval();
+      playChime();
+      updateAndRender(`${reason} (${mins}m)!`, 'success');
+    }
+
+    function startSprintTimer() {
+      if (state.sprint.running) return;
+      state.sprint.running = true;
+      saveStateOnly();
+      render();
+
+      stopSprintTimerInterval();
+      sprintTimerId = setInterval(() => {
+        if (!state.sprint.running) {
+          stopSprintTimerInterval();
+          return;
+        }
+        state.sprint.elapsedSeconds += 1;
+        const clockEl = document.getElementById('sp-clock-text');
+        if (clockEl) clockEl.textContent = getSprintClockText();
+
+        const targetSec = (state.sprint.phase === 'break' ? state.sprint.breakMinutes : state.sprint.workMinutes) * 60;
+        if (state.sprint.elapsedSeconds >= targetSec) {
+          finishAndLogSprint('Tidsbox klar / Sprint finished');
+        }
+      }, 1000);
+    }
+
+    function pauseSprintTimer() {
+      state.sprint.running = false;
+      stopSprintTimerInterval();
+      saveStateOnly();
+      render();
+      showToast('Timer pausad / Paused.', 'info');
+    }
+
+    function resetSprintTimer() {
+      state.sprint.running = false;
+      stopSprintTimerInterval();
+      state.sprint.elapsedSeconds = 0;
+      saveStateOnly();
+      render();
+      showToast('Timer nollställd / Reset.', 'info');
+    }
+
+    // =========================================================================
+    // 4. RESEARCH & EXPERIMENT ACTIONS
+    // =========================================================================
+    function addResearchCard({ title, hypothesis, method, finding, confidence, strength, feasibility, riskCost, status, sourceRef, quote, openQuestions, tagsText, linkedIdea }) {
+      const clean = (title || '').trim();
+      if (!clean) {
+        showToast('Skriv en titel för forskningskortet.', 'warn');
+        return;
+      }
+      pushUndo();
+      state.researchItems.unshift({
+        id: uid('res'),
+        title: clean,
+        hypothesis: (hypothesis || '').trim() || 'Hypotes under prövning.',
+        method: (method || '').trim() || 'Testmetod ej angiven.',
+        finding: (finding || '').trim() || 'Utfall under insamling.',
+        confidence: ['High', 'Medium', 'Low'].includes(confidence) ? confidence : 'Medium',
+        strength: Math.min(5, Math.max(1, Number(strength) || 3)),
+        feasibility: Math.min(5, Math.max(1, Number(feasibility) || 3)),
+        riskCost: Math.min(5, Math.max(1, Number(riskCost) || 3)),
+        status: status || 'In Review / Granskas',
+        sourceRef: (sourceRef || 'Egen anteckning').trim(),
+        quote: (quote || '').trim() || '—',
+        openQuestions: (openQuestions || '').trim() || 'Inga öppna frågor angivna.',
+        tags: (tagsText || '').split(',').map((t) => t.trim()).filter(Boolean),
+        linkedIdea: (linkedIdea || 'Fri koppling').trim()
+      });
+      updateAndRender('Forsknings- & evidenskort sparat!', 'success');
+    }
+
+    function researchPromoteToIdea(resId) {
+      const r = state.researchItems.find((x) => x.id === resId);
+      if (!r) return;
+      pushUndo();
+      state.sparks.unshift({
+        id: uid('spk'),
+        title: `Idé från fynd: ${r.title}`,
+        tag: r.tags[0] || 'Research / Forskning',
+        status: IDEA_STATUSES[1],
+        domain: REMIX_AXES.domains[1],
+        constraint: REMIX_AXES.constraints[3],
+        audience: REMIX_AXES.audiences[1],
+        mechanic: REMIX_AXES.mechanics[2],
+        energy: 4,
+        impact: Math.min(5, Math.max(1, r.strength)),
+        novelty: 4,
+        effort: Math.max(1, 6 - r.feasibility),
+        thought: `${r.finding} | Källa: ${r.sourceRef}`,
+        createdAt: Date.now()
+      });
+      state.activeMode = 'ideate';
+      updateAndRender('Forskningsfynd befordrat till Idé!', 'success');
+    }
+
+    function researchPromoteToBuild(resId) {
+      const r = state.researchItems.find((x) => x.id === resId);
+      if (!r) return;
+      pushUndo();
+      state.milestones.unshift({
+        id: uid('ms'),
+        title: `Bygg & testa: ${r.title}`,
+        project: 'Research -> Build',
+        status: MILESTONE_STATUSES[0],
+        metricName: 'Verifierade testkriterier',
+        baselineVal: 0,
+        currentVal: 0,
+        targetVal: 3,
+        forecastVal: 3,
+        actualVal: 0,
+        unit: 'kriterier',
+        friction: Math.max(1, 6 - r.feasibility),
+        blockerNote: r.openQuestions,
+        shippedProof: `Hypotes: ${r.hypothesis}`
+      });
+      state.activeMode = 'build';
+      updateAndRender('Forskningskort skickat till Bygg!', 'success');
+    }
+
+    function addExperimentItem({ name, hypothesis, variableChanged, baselineMetric, resultMetric, unit, decision, openQuestion, notes }) {
+      const clean = (name || '').trim();
+      if (!clean) {
+        showToast('Skriv namn på experimentet.', 'warn');
+        return;
+      }
+      pushUndo();
+      state.experiments.unshift({
+        id: uid('exp'),
+        name: clean,
+        hypothesis: (hypothesis || '').trim() || 'Testar ändrad variabel mot baseline.',
+        variableChanged: (variableChanged || 'Variabel').trim(),
+        baselineMetric: Number(baselineMetric ?? 0),
+        resultMetric: Number(resultMetric ?? 0),
+        unit: (unit || 'enheter').trim(),
+        decision: EXP_DECISIONS.includes(decision) ? decision : 'Adjust',
+        openQuestion: (openQuestion || '').trim() || 'Ingen öppen följdfråga.',
+        notes: (notes || '').trim(),
+        createdAt: Date.now()
+      });
+      updateAndRender('A/B-experiment loggat!', 'success');
+    }
+
+    // =========================================================================
+    // 5. DEVELOP & REVIEW ACTIONS
+    // =========================================================================
+    function addHabitMetric(name, cadence, unit, target, prevActual, weekSprintBaseline) {
+      const clean = (name || '').trim();
+      if (!clean) {
+        showToast('Skriv namn på vanan.', 'warn');
+        return;
+      }
+      pushUndo();
+      const baseWeek = Math.max(0, Number(weekSprintBaseline) || 0);
+      state.habits.push({
+        id: uid('hab'),
+        name: clean,
+        cadence: cadence || 'Weekly / Vecka',
+        unit: (unit || 'antal').trim(),
+        target: Math.max(1, Number(target) || 5),
+        actual: 0,
+        prevActual: Math.max(0, Number(prevActual) || 0),
+        weekSprintBaseline: baseWeek,
+        weekSprintCurrent: 0,
+        energyBefore: 3,
+        energyAfter: 4,
+        focusBefore: 3,
+        focusAfter: 4
+      });
+      updateAndRender('Mätbar vana tillagd!', 'success');
+    }
+
+    function addRetroItem({ keep, drop, tryItem, surprises, nextExperiment }) {
+      if (![keep, drop, tryItem, surprises, nextExperiment].some((x) => (x || '').trim())) {
+        showToast('Fyll i minst ett fält i retrospektivet.', 'warn');
+        return;
+      }
+      pushUndo();
+      state.retrospectives.unshift({
+        id: uid('ret'),
+        keep: (keep || '—').trim(),
+        drop: (drop || '—').trim(),
+        tryItem: (tryItem || '—').trim(),
+        surprises: (surprises || '—').trim(),
+        nextExperiment: (nextExperiment || '—').trim(),
+        createdAt: Date.now()
+      });
+      updateAndRender('Retrospektiv sparat!', 'success');
+    }
+
+    // =========================================================================
+    // 6. COMPARE & EXPORT ACTIONS
+    // =========================================================================
+    function toggleCompareSelection(id) {
+      const list = state.compare.selectedIds;
+      const idx = list.indexOf(id);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        if (list.length >= 3) list.shift();
+        list.push(id);
+      }
+      saveStateOnly();
+      render();
+    }
+
+    function generateMarkdownReport() {
+      const rankedOpts = state.matrix.options
+        .map((o) => ({ ...o, calc: scoreMatrixOption(o) }))
+        .sort((a, b) => b.calc.weighted - a.calc.weighted);
+
+      return [
+        `# MEMINI STUDIO OMEGA MAX — Rapport`,
+        `Genererad: ${new Date().toLocaleString('sv-SE')}`,
+        `Profil: ${WEIGHT_PROFILES[state.matrix.activeProfile]?.label || state.matrix.activeProfile} | Känslighet: ${state.matrix.scenarioShift}`,
+        ``,
+        `## Idéer / Sparks (${state.sparks.length})`,
+        ...state.sparks.map((s) =>
+          `- **${s.title}** [${s.status}] — Energy ${s.energy}/5, Impact ${s.impact}/5, Novelty ${s.novelty}/5, Effort ${s.effort}/5 | *${s.domain}* — ${s.thought}`
+        ),
+        ``,
+        `## Beslutsmatris / Weighted Matrix`,
+        ...rankedOpts.map((o, i) =>
+          `${i + 1}. **${o.name}** — Viktad ${o.calc.weighted.toFixed(2)} (Råsnitt ${o.calc.rawAvg.toFixed(2)}) · ${o.notes}`
+        ),
+        ``,
+        `## Red Team & Risker`,
+        ...state.redTeamItems.map((rt) =>
+          `- Red Team mot **${rt.targetName}** [Allvar ${rt.severity}/5]: ${rt.counterargument} (Blind fläck: ${rt.blindSpot} -> Åtgärd: ${rt.responsePlan})`
+        ),
+        ...state.risks.map((rk) =>
+          `- ${rk.kind} **${rk.title}** [Risk ${rk.likelihood * rk.impact}/25]: ${rk.mitigation} | ${rk.whysChain}`
+        ),
+        ``,
+        `## Milstolpar & Prognos vs. Utfall (${state.milestones.length})`,
+        ...state.milestones.map((m) => {
+          const d = calcDeltaInfo(m.baselineVal, m.currentVal);
+          const acc = calcForecastAccuracy(m.forecastVal, m.actualVal);
+          return `- **${m.title}** [${m.status}] — ${m.metricName}: ${m.baselineVal} -> ${m.currentVal} ${m.unit} (${d.label}) · ${acc.summary}`;
+        }),
+        ``,
+        `## Forskning & A/B-Experiment`,
+        ...state.researchItems.map((r) =>
+          `- **${r.title}** [${r.confidence}] — Hypotes: ${r.hypothesis} | Fynd: ${r.finding} | Öppna frågor: ${r.openQuestions} | Källa: ${r.sourceRef}`
+        ),
+        ...state.experiments.map((e) => {
+          const d = calcDeltaInfo(e.baselineMetric, e.resultMetric);
+          return `- Exp **${e.name}** [${e.decision}] — Variabel: ${e.variableChanged} | ${e.baselineMetric} -> ${e.resultMetric} ${e.unit} (${d.label}) | Öppen fråga: ${e.openQuestion}`;
+        }),
+        ...(state.retrospectives[0]
+          ? [
+              ``,
+              `## Senaste Retrospektiv`,
+              `- Keep: ${state.retrospectives[0].keep}`,
+              `- Drop: ${state.retrospectives[0].drop}`,
+              `- Try: ${state.retrospectives[0].tryItem}`,
+              `- Surprises: ${state.retrospectives[0].surprises}`,
+              `- Next Experiment: ${state.retrospectives[0].nextExperiment}`
+            ]
+          : [])
+      ].join('\n');
+    }
+
+    function generatePlainTextSummary() {
+      const topOpt = state.matrix.options
+        .map((o) => ({ ...o, s: scoreMatrixOption(o).weighted }))
+        .sort((a, b) => b.s - a.s)[0];
+      const latestRet = state.retrospectives[0];
+      return [
+        `MEMINI STUDIO OMEGA MAX — SAMMANFATTNING (${new Date().toLocaleDateString('sv-SE')})`,
+        `--------------------------------------------------`,
+        `Idégnistor: ${state.sparks.length} | Remixer: ${state.remixes.length}`,
+        `Kunskapsgraf: ${state.mind.nodes.length} noder, ${state.mind.edges.length} riktade länkar`,
+        `Toppval i matris: ${topOpt ? `${topOpt.name} (${topOpt.s.toFixed(2)})` : '—'}`,
+        `Milstolpar: ${state.milestones.length} | Forskning: ${state.researchItems.length} | A/B-experiment: ${state.experiments.length}`,
+        `Sprintpass loggade: ${state.sprint.sessions.length}`,
+        latestRet ? `Nästa experiment: ${latestRet.nextExperiment}` : `Nästa experiment: —`
+      ].join('\n');
+    }
+
+    function downloadTextOrMarkdown(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyTextToClipboard(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(`${label} kopierad!`, 'success'))
+          .catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} kopierad!`, 'success');
+      } catch (_) {
+        showToast('Kunde inte kopiera till urklipp.', 'warn');
+      }
+      ta.remove();
+    }
+
+    function exportFullJson() {
+      const payload = {
+        app: 'MEMINI STUDIO OMEGA MAX',
+        version: 'omega-max-1.0',
+        exportedAt: new Date().toISOString(),
+        state: snapshotState(state)
+      };
+      downloadTextOrMarkdown(
+        JSON.stringify(payload, null, 2),
+        `memini-studio-omega-max-backup-${new Date().toISOString().slice(0, 10)}.json`,
+        'application/json'
+      );
+      showToast('JSON-backup nedladdad!', 'success');
+    }
+
+    function stageJsonRestoreFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const candidate = parsed && parsed.state && typeof parsed.state === 'object' ? parsed.state : parsed;
+          if (!candidate || !Array.isArray(candidate.sparks)) {
+            throw new Error('Ogiltigt JSON-format');
+          }
+          state.compare.pendingRestoreData = {
+            fileName: file.name,
+            sparksCount: candidate.sparks.length,
+            milestonesCount: Array.isArray(candidate.milestones) ? candidate.milestones.length : 0,
+            researchCount: Array.isArray(candidate.researchItems) ? candidate.researchItems.length : 0,
+            data: normalizeState(candidate)
+          };
+          render();
+          showToast('Granska backupen och bekräfta återställning.', 'info');
+        } catch (err) {
+          showToast('Kunde inte tolka JSON-filen.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmStagedJsonRestore() {
+      const pending = state.compare.pendingRestoreData;
+      if (!pending || !pending.data) return;
+      pushUndo();
+      stopSprintTimerInterval();
+      state = normalizeState(pending.data);
+      state.activeMode = 'compare';
+      state.compare.pendingRestoreData = null;
+      saveStateOnly();
+      render();
+      showToast('JSON-backup återställd (kan ångras med Undo)!', 'success');
+    }
+
+    function cancelStagedJsonRestore() {
+      state.compare.pendingRestoreData = null;
+      render();
+      showToast('Återställning avbruten.', 'info');
+    }
+
+    function resetToSeedData() {
+      pushUndo();
+      stopSprintTimerInterval();
+      state = createSeedState();
+      saveStateOnly();
+      render();
+      showToast('Återställde startdata (Undo tillgänglig).', 'info');
+    }
+
+    // =========================================================================
+    // HEADER & 6 WORKSPACES
+    // =========================================================================
+    function renderTopChrome() {
+      const activeObj = MODES.find((m) => m.id === state.activeMode) || MODES[0];
+      return `
+        <header style="margin-bottom:18px;">
+          <div class="between" style="padding-bottom:14px;border-bottom:1px solid var(--border-soft);">
+            <div>
+              <div class="row-gap">
+                <span class="pill mono" style="border-color:${activeObj.accent};color:${activeObj.accent};">
+                  ● ${escapeHtml(activeObj.label)}
+                </span>
+                <span class="mono" style="font-size:11.5px;color:var(--ink-secondary);">
+                  Keys 1–6 · ${state.sparks.length} Idéer · ${state.mind.nodes.length} Noder · ${state.milestones.length} Milstolpar · ${state.experiments.length} A/B
+                </span>
+              </div>
+              <h1 style="font-size:clamp(26px,4vw,40px);line-height:1.08;margin:6px 0 3px;">
+                MEMINI STUDIO <span style="color:#d97706;">OMEGA MAX</span>
+              </h1>
+              <div style="font-size:13px;color:var(--ink-secondary);">
+                Ideate & Remix · Think, Map, Red Team & Pareto · Build, Forecast & Sprint Timer · Research & A/B · Develop & Trends · Compare & Export
+              </div>
+            </div>
+
+            <div class="row-gap">
+              <button type="button" onclick="performUndo()" ${undoRedo.undoStack.length ? '' : 'disabled'} class="tactile-btn mono">
+                ↶ Undo (${undoRedo.undoStack.length})
+              </button>
+              <button type="button" onclick="performRedo()" ${undoRedo.redoStack.length ? '' : 'disabled'} class="tactile-btn mono">
+                ↷ Redo (${undoRedo.redoStack.length})
+              </button>
+              <button type="button" onclick="switchMode('build')" class="tactile-btn mono">
+                ⏱ ${escapeHtml(getSprintClockText())}
+              </button>
+            </div>
+          </div>
+
+          <nav aria-label="Huvudarbetsytor" class="nav-grid">
+            ${MODES.map((m) => {
+              const isAct = state.activeMode === m.id;
+              return `
+                <button
+                  type="button"
+                  onclick="switchMode('${m.id}')"
+                  class="tactile-btn nav-btn ${isAct ? m.btnClass : ''}"
+                >
+                  <div class="between" style="width:100%;">
+                    <span style="font-size:12px;font-weight:700;">${escapeHtml(m.label)}</span>
+                    <span class="mono pill" style="padding:1px 6px;font-size:10px;">${m.key}</span>
+                  </div>
+                  <span style="font-size:11px;margin-top:4px;opacity:${isAct ? '0.96' : '0.76'};text-align:left;">
+                    ${escapeHtml(m.subtitle)}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </nav>
+        </header>
+      `;
+    }
+
+    function renderIdeateTab() {
+      const q = uiState.ideaSearch.trim().toLowerCase();
+      const filtered = state.sparks
+        .filter((s) => {
+          const stOk = uiState.ideaStatusFilter === 'ALL' || s.status === uiState.ideaStatusFilter;
+          const qOk = !q ||
+            s.title.toLowerCase().includes(q) ||
+            s.tag.toLowerCase().includes(q) ||
+            s.thought.toLowerCase().includes(q) ||
+            s.domain.toLowerCase().includes(q);
+          return stOk && qOk;
+        })
+        .sort((a, b) => {
+          if (uiState.ideaSort === 'impact') return (b.impact - a.impact) || (b.createdAt - a.createdAt);
+          if (uiState.ideaSort === 'energy') return (b.energy - a.energy) || (b.createdAt - a.createdAt);
+          if (uiState.ideaSort === 'lowEffort') return (a.effort - b.effort) || (b.impact - a.impact);
+          return b.createdAt - a.createdAt;
+        });
+
+      const latestRemix = state.remixes[0] || null;
+
+      return `
+        <div class="stack">
+          <div class="grid-2">
+            <form id="ideate-create-form" class="studio-card stack" style="gap:10px;">
+              <div class="between">
+                <h2 style="font-size:19px;">New Idea Spark / Ny Idégnista</h2>
+                <span class="pill mono">Energy · Impact · Effort</span>
+              </div>
+
+              <div class="grid-2" style="gap:10px;">
+                <label class="field">Titel / Title
+                  <input id="id-title" type="text" placeholder="t.ex. Visuell hypotes- & testloop">
+                </label>
+                <label class="field">Tagg / Tag
+                  <input id="id-tag" type="text" placeholder="t.ex. UX, Lab, Audio">
+                </label>
+              </div>
+
+              <div class="grid-2" style="gap:10px;">
+                <label class="field">Pipeline-status / Stage
+                  <select id="id-status">
+                    ${IDEA_STATUSES.map((st) => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('')}
+                  </select>
+                </label>
+                <div class="grid-4" style="gap:6px;">
+                  <label class="field">Energy<input id="id-energy" type="number" min="1" max="5" value="4"></label>
+                  <label class="field">Impact<input id="id-impact" type="number" min="1" max="5" value="4"></label>
+                  <label class="field">Novelty<input id="id-novelty" type="number" min="1" max="5" value="4"></label>
+                  <label class="field">Effort<input id="id-effort" type="number" min="1" max="5" value="2"></label>
+                </div>
+              </div>
+
+              <label class="field">Idé & insikt / Idea & core thought
+                <textarea id="id-thought" rows="2" placeholder="Vad är idén och hur testas den snabbast?"></textarea>
+              </label>
+
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="submit" class="tactile-btn btn-primary">+ Spara idé / Save spark</button>
+              </div>
+            </form>
+
+            <div class="studio-card stack" style="gap:10px;">
+              <div class="between">
+                <h2 style="font-size:19px;">Multi-Axis Remix Generator</h2>
+                <span class="pill mono">${state.remixes.length} remixer</span>
+              </div>
+
+              <div class="grid-2" style="gap:10px;">
+                <label class="field">Domän / Domain
+                  <select id="rx-domain">
+                    ${REMIX_AXES.domains.map((d) => `<option value="${escapeHtml(d)}" ${latestRemix?.domain === d ? 'selected' : ''}>${escapeHtml(d)}</option>`).join('')}
+                  </select>
+                </label>
+                <label class="field">Begränsning / Constraint
+                  <select id="rx-constraint">
+                    ${REMIX_AXES.constraints.map((c) => `<option value="${escapeHtml(c)}" ${latestRemix?.constraint === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+                  </select>
+                </label>
+                <label class="field">Målgrupp / Audience
+                  <select id="rx-audience">
+                    ${REMIX_AXES.audiences.map((a) => `<option value="${escapeHtml(a)}" ${latestRemix?.audience === a ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
+                  </select>
+                </label>
+                <label class="field">Mekanik / Mechanic
+                  <select id="rx-mechanic">
+                    ${REMIX_AXES.mechanics.map((m) => `<option value="${escapeHtml(m)}" ${latestRemix?.mechanic === m ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
+                  </select>
+                </label>
+              </div>
+
+              ${latestRemix ? `
+                <div class="studio-subtle" style="font-size:12.5px;">
+                  <div class="mono" style="font-size:11px;color:#d97706;margin-bottom:4px;">${escapeHtml(latestRemix.mechanic)}</div>
+                  <div>${escapeHtml(latestRemix.prompt)}</div>
+                </div>
+              ` : ''}
+
+              <div class="row-gap">
+                <button
+                  type="button"
+                  onclick="runRemixGenerator(document.getElementById('rx-domain').value, document.getElementById('rx-constraint').value, document.getElementById('rx-audience').value, document.getElementById('rx-mechanic').value, false)"
+                  class="tactile-btn btn-primary"
+                >
+                  ✦ Skapa remix
+                </button>
+                <button
+                  type="button"
+                  onclick="runRemixGenerator(null, null, null, null, true)"
+                  class="tactile-btn"
+                >
+                  🎲 Slumpa alla axlar
+                </button>
+                ${latestRemix ? `
+                  <button
+                    type="button"
+                    onclick="createIdeaCard({ title: '${escapeAttr(latestRemix.domain.split(' (')[0] + ' · ' + latestRemix.mechanic)}', tag: 'Remix', status: '${escapeAttr(IDEA_STATUSES[1])}', domain: '${escapeAttr(latestRemix.domain)}', constraint: '${escapeAttr(latestRemix.constraint)}', audience: '${escapeAttr(latestRemix.audience)}', mechanic: '${escapeAttr(latestRemix.mechanic)}', energy: 4, impact: 4, novelty: 5, effort: 2, thought: '${escapeAttr(latestRemix.prompt)}' })"
+                    class="tactile-btn"
+                  >
+                    + Gör till idé
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-card between">
+            <div class="row-gap" style="flex:1;min-width:240px;">
+              <input
+                type="text"
+                value="${escapeHtml(uiState.ideaSearch)}"
+                oninput="uiState.ideaSearch=this.value;render();"
+                placeholder="Sök idé, tagg, domän..."
+                style="max-width:270px;"
+              >
+              <div class="row-gap">
+                ${['ALL', ...IDEA_STATUSES].map((st) => `
+                  <button
+                    type="button"
+                    onclick="uiState.ideaStatusFilter='${escapeAttr(st)}';render();"
+                    class="tactile-btn ${uiState.ideaStatusFilter === st ? 'btn-primary' : ''}"
+                    style="padding:5px 9px;font-size:11px;"
+                  >
+                    ${st === 'ALL' ? 'Alla' : st.split(' / ')[0]}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <label class="field" style="flex-direction:row;align-items:center;gap:6px;">
+              <span>Sortera:</span>
+              <select onchange="uiState.ideaSort=this.value;render();" style="width:auto;">
+                <option value="newest" ${uiState.ideaSort === 'newest' ? 'selected' : ''}>Nyaste</option>
+                <option value="impact" ${uiState.ideaSort === 'impact' ? 'selected' : ''}>Högst Impact</option>
+                <option value="energy" ${uiState.ideaSort === 'energy' ? 'selected' : ''}>Högst Energy</option>
+                <option value="lowEffort" ${uiState.ideaSort === 'lowEffort' ? 'selected' : ''}>Lägst Effort</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            ${filtered.length ? filtered.map((spk) => `
+              <article class="studio-card stack" style="gap:10px;">
+                <div class="between">
+                  <h3 style="font-size:16.5px;margin:0;">${escapeHtml(spk.title)}</h3>
+                  <select
+                    aria-label="Pipeline-status"
+                    onchange="pushUndo();const item=state.sparks.find(x=>x.id==='${spk.id}');if(item){item.status=this.value;updateAndRender('Status uppdaterad','success');}"
+                    class="mono"
+                    style="width:auto;padding:4px 8px;font-size:11px;font-weight:600;"
+                  >
+                    ${IDEA_STATUSES.map((st) => `<option value="${escapeHtml(st)}" ${spk.status === st ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div class="row-gap mono" style="font-size:11px;">
+                  <span class="pill">Energy <strong>${spk.energy}/5</strong></span>
+                  <span class="pill">Impact <strong>${spk.impact}/5</strong></span>
+                  <span class="pill">Novelty <strong>${spk.novelty}/5</strong></span>
+                  <span class="pill">Effort <strong>${spk.effort}/5</strong></span>
+                  <span class="pill">${escapeHtml(spk.tag)}</span>
+                </div>
+
+                <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);line-height:1.5;">
+                  ${escapeHtml(spk.thought)}
+                </p>
+
+                <div class="row-gap" style="padding-top:8px;border-top:1px solid var(--border-soft);">
+                  <button type="button" onclick="ideaPromoteToCompare('${spk.id}')" class="tactile-btn" style="padding:5px 10px;font-size:11.5px;">⚖ Compare</button>
+                  <button type="button" onclick="ideaPromoteToGraph('${spk.id}')" class="tactile-btn" style="padding:5px 10px;font-size:11.5px;">🕸 Knowledge Graph</button>
+                  <button type="button" onclick="ideaPromoteToMilestone('${spk.id}')" class="tactile-btn" style="padding:5px 10px;font-size:11.5px;">🚧 Build Milestone</button>
+                  <button
+                    type="button"
+                    onclick="pushUndo();state.sparks=state.sparks.filter(x=>x.id!=='${spk.id}');updateAndRender('Idé borttagen','info');"
+                    class="tactile-btn"
+                    style="padding:5px 9px;font-size:11.5px;color:#e11d48;margin-left:auto;"
+                  >
+                    Ta bort
+                  </button>
+                </div>
+              </article>
+            `).join('') : `
+              <div class="studio-card" style="grid-column:1/-1;text-align:center;color:var(--ink-secondary);">
+                Inga idéer matchar filtret.
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderThinkTab() {
+      const q = uiState.mindSearchQuery.trim().toLowerCase();
+      const visibleNodes = state.mind.nodes.filter((n) => {
+        const tOk = state.mind.typeFilter === 'ALL' || n.type === state.mind.typeFilter;
+        const qOk = !q || n.text.toLowerCase().includes(q) || n.type.toLowerCase().includes(q);
+        return tOk && qOk;
+      });
+      const visibleSet = new Set(visibleNodes.map((n) => n.id));
+      const nodeLookup = Object.fromEntries(state.mind.nodes.map((n) => [n.id, n]));
+      const selected = state.mind.nodes.find((n) => n.id === state.mind.selectedNodeId) || visibleNodes[0] || null;
+
+      const incoming = selected ? state.mind.edges.filter((e) => e.to === selected.id && nodeLookup[e.from]) : [];
+      const outgoing = selected ? state.mind.edges.filter((e) => e.from === selected.id && nodeLookup[e.to]) : [];
+      const blindSpots = analyzeNodeBlindSpots(selected, incoming, outgoing, nodeLookup);
+
+      const paretoRes = computeParetoAnalysis();
+      const axXObj = PARETO_AXES.find((a) => a.key === state.pareto.axisX) || PARETO_AXES[1];
+      const axYObj = PARETO_AXES.find((a) => a.key === state.pareto.axisY) || PARETO_AXES[0];
+
+      const effWeights = getEffectiveMatrixWeights();
+      const scoredOpts = state.matrix.options.map((o) => ({ ...o, calc: scoreMatrixOption(o) }));
+      const maxWeighted = scoredOpts.length ? Math.max(...scoredOpts.map((o) => o.calc.weighted)) : null;
+
+      return `
+        <div class="stack">
+          <!-- (a) Interactive Directional SVG Knowledge & Causal Graph + Node Inspector -->
+          <div class="studio-card stack" style="gap:12px;">
+            <div class="between">
+              <div>
+                <h2 style="font-size:20px;">${escapeHtml(t('graphTitle'))}</h2>
+                <div style="font-size:12px;color:var(--ink-secondary);">
+                  ${escapeHtml(t('graphSubtitle'))}
+                </div>
+              </div>
+              <div class="row-gap">
+                <button type="button" onclick="state.mind.zoom=Math.min(1.45,Number((state.mind.zoom+0.1).toFixed(2)));saveStateOnly();render();" class="tactile-btn mono">Zoom +</button>
+                <button type="button" onclick="state.mind.zoom=Math.max(0.7,Number((state.mind.zoom-0.1).toFixed(2)));saveStateOnly();render();" class="tactile-btn mono">Zoom -</button>
+                <button type="button" onclick="state.mind.panX=0;state.mind.panY=0;state.mind.zoom=1;saveStateOnly();render();" class="tactile-btn mono">${state.lang === 'en' ? 'Reset' : 'Återställ'}</button>
+              </div>
+            </div>
+
+            <div class="row-gap" style="justify-content:space-between;">
+              <div class="row-gap">
+                ${['ALL', ...NODE_TYPES].map((nt) => `
+                  <button
+                    type="button"
+                    onclick="state.mind.typeFilter='${nt}';saveStateOnly();render();"
+                    class="tactile-btn ${state.mind.typeFilter === nt ? 'btn-violet' : ''}"
+                    style="padding:5px 9px;font-size:11px;"
+                  >
+                    ${nt === 'ALL' ? (state.lang === 'en' ? 'All' : 'Alla') : nt}
+                  </button>
+                `).join('')}
+              </div>
+              <input
+                type="text"
+                value="${escapeHtml(uiState.mindSearchQuery)}"
+                oninput="uiState.mindSearchQuery=this.value;render();"
+                placeholder="${state.lang === 'en' ? 'Search node...' : 'Sök nod...'}"
+                style="max-width:210px;"
+              >
+            </div>
+
+            <form id="graph-add-form" class="row-gap">
+              <input id="gn-text" type="text" placeholder="${state.lang === 'en' ? 'New graph node (idea, assumption, risk, evidence, milestone)...' : 'Ny grafnod (idé, antagande, risk, bevis, milstolpe)...'}" style="flex:1;min-width:210px;">
+              <select id="gn-type" style="width:auto;">
+                ${NODE_TYPES.map((nt) => `<option value="${nt}">${nt}</option>`).join('')}
+              </select>
+              <button type="submit" class="tactile-btn btn-violet">+ ${state.lang === 'en' ? 'Add node' : 'Lägg till nod'}</button>
+            </form>
+
+            <div class="grid-2" style="grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);">
+              <div id="omega-mind-stage" class="mind-stage">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;">
+                  <defs>
+                    <marker id="omega-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" fill-opacity="0.78"></path>
+                    </marker>
+                  </defs>
+                  ${state.mind.edges.map((ed) => {
+                    if (!visibleSet.has(ed.from) || !visibleSet.has(ed.to)) return '';
+                    const a = nodeLookup[ed.from];
+                    const b = nodeLookup[ed.to];
+                    if (!a || !b) return '';
+                    const x1 = (a.x * state.mind.zoom) + state.mind.panX + 98 * state.mind.zoom;
+                    const y1 = (a.y * state.mind.zoom) + state.mind.panY + 32 * state.mind.zoom;
+                    const x2 = (b.x * state.mind.zoom) + state.mind.panX + 98 * state.mind.zoom;
+                    const y2 = (b.y * state.mind.zoom) + state.mind.panY + 32 * state.mind.zoom;
+                    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7c3aed" stroke-width="2" stroke-opacity="0.68" marker-end="url(#omega-arrow)"/>`;
+                  }).join('')}
+                </svg>
+
+                ${visibleNodes.map((nd) => {
+                  const isSel = selected && selected.id === nd.id;
+                  const isSrc = state.mind.linkFromId === nd.id;
+                  const leftPx = (nd.x * state.mind.zoom) + state.mind.panX;
+                  const topPx = (nd.y * state.mind.zoom) + state.mind.panY;
+                  return `
+                    <div
+                      data-gnode-id="${nd.id}"
+                      style="left:${leftPx}px;top:${topPx}px;transform:scale(${state.mind.zoom});transform-origin:top left;"
+                      class="mind-node ${isSel ? 'selected' : ''} ${isSrc ? 'link-source' : ''}"
+                    >
+                      <div class="between" style="margin-bottom:4px;">
+                        <span class="pill mono" style="padding:1px 6px;font-size:10px;">${escapeHtml(nd.type)}</span>
+                        <button
+                          type="button"
+                          data-glink-id="${nd.id}"
+                          class="mono"
+                          style="font-size:10px;padding:2px 6px;border-radius:6px;border:1px solid var(--border-soft);background:var(--bg-subtle);color:var(--ink-primary);cursor:pointer;"
+                        >
+                          ${isSrc ? (state.lang === 'en' ? 'Target?' : 'Mål?') : (state.lang === 'en' ? '⇄ Link' : '⇄ Länk')}
+                        </button>
+                      </div>
+                      <div style="font-size:12.5px;font-weight:600;line-height:1.35;word-break:break-word;">
+                        ${escapeHtml(nd.text)}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="studio-subtle stack" style="gap:10px;">
+                <h3 style="font-size:16px;margin:0;">${escapeHtml(t('inspectorTitle'))}</h3>
+                ${selected ? `
+                  <label class="field">${state.lang === 'en' ? 'Label' : 'Text'}
+                    <input id="insp-node-text" type="text" value="${escapeHtml(selected.text)}">
+                  </label>
+                  <label class="field">${state.lang === 'en' ? 'Node Type' : 'Nodtyp'}
+                    <select id="insp-node-type">
+                      ${NODE_TYPES.map((nt) => `<option value="${nt}" ${selected.type === nt ? 'selected' : ''}>${nt}</option>`).join('')}
+                    </select>
+                  </label>
+                  <div class="row-gap">
+                    <button type="button" onclick="saveSelectedGraphNode('${selected.id}', document.getElementById('insp-node-text').value, document.getElementById('insp-node-type').value)" class="tactile-btn btn-violet">
+                      ${state.lang === 'en' ? 'Save node' : 'Spara nod'}
+                    </button>
+                    <button type="button" onclick="deleteGraphNode('${selected.id}')" class="tactile-btn" style="color:#e11d48;">
+                      ${state.lang === 'en' ? 'Delete' : 'Ta bort'}
+                    </button>
+                  </div>
+
+                  <div style="border-top:1px solid var(--border-soft);padding-top:8px;font-size:12px;">
+                    <div class="mono" style="font-size:10.5px;color:var(--ink-secondary);margin-bottom:4px;">${state.lang === 'en' ? 'INCOMING DEPENDENCIES' : 'INKOMMANDE BEROENDEN'} (${incoming.length})</div>
+                    ${incoming.length ? incoming.map((e) => `<div>← <strong>${escapeHtml(nodeLookup[e.from]?.text || '')}</strong> <span class="mono" style="font-size:10.5px;color:var(--ink-secondary);">[${escapeHtml(nodeLookup[e.from]?.type || '')}]</span></div>`).join('') : '<div style="color:var(--ink-secondary);">—</div>'}
+
+                    <div class="mono" style="font-size:10.5px;color:var(--ink-secondary);margin:8px 0 4px;">${state.lang === 'en' ? 'OUTGOING DEPENDENCIES' : 'UTGÅENDE BEROENDEN'} (${outgoing.length})</div>
+                    ${outgoing.length ? outgoing.map((e) => `<div>→ <strong>${escapeHtml(nodeLookup[e.to]?.text || '')}</strong> <span class="mono" style="font-size:10.5px;color:var(--ink-secondary);">[${escapeHtml(nodeLookup[e.to]?.type || '')}]</span></div>`).join('') : '<div style="color:var(--ink-secondary);">—</div>'}
+
+                    <div class="mono" style="font-size:10.5px;color:#d97706;margin:8px 0 4px;">${state.lang === 'en' ? 'DETECTED BLIND SPOTS' : 'UPPTÄCKTA BLINDA FLÄCKAR'} (${blindSpots.length})</div>
+                    ${blindSpots.length
+                      ? blindSpots.map((bs) => `<div style="color:#d97706;margin-bottom:3px;">⚠ ${escapeHtml(bs)}</div>`).join('')
+                      : `<div style="color:#059669;">✓ ${state.lang === 'en' ? 'Well-connected node.' : 'Tydligt kopplad nod.'}</div>`
+                    }
+                  </div>
+                ` : `<div style="font-size:12.5px;color:var(--ink-secondary);">${state.lang === 'en' ? 'No node selected.' : 'Ingen nod vald.'}</div>`}
+              </div>
+            </div>
+          </div>
+
+          <!-- (b) Live Pareto Trade-Off & Sensitivity Explorer -->
+          <div class="studio-card stack" style="gap:12px;">
+            <div class="between">
+              <div>
+                <h2 style="font-size:20px;">${escapeHtml(t('paretoTitle'))}</h2>
+                <div style="font-size:12px;color:var(--ink-secondary);">
+                  ${escapeHtml(t('paretoSubtitle'))}
+                </div>
+              </div>
+              <span class="pill mono" style="border-color:#059669;color:#059669;">
+                ${paretoRes.frontierSorted.length} ${state.lang === 'en' ? 'Pareto-optimal' : 'Pareto-optimala'}
+              </span>
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="studio-subtle grid-2" style="gap:10px;">
+                <label class="field">${state.lang === 'en' ? 'X-Axis (Competing)' : 'X-Axel (Konkurrerande)'}
+                  <select onchange="state.pareto.axisX=this.value;saveStateOnly();render();">
+                    ${PARETO_AXES.map((a) => `<option value="${a.key}" ${state.pareto.axisX === a.key ? 'selected' : ''}>${escapeHtml(a.label)}</option>`).join('')}
+                  </select>
+                </label>
+                <label class="field">${state.lang === 'en' ? 'Y-Axis (Objective)' : 'Y-Axel (Mål)'}
+                  <select onchange="state.pareto.axisY=this.value;saveStateOnly();render();">
+                    ${PARETO_AXES.map((a) => `<option value="${a.key}" ${state.pareto.axisY === a.key ? 'selected' : ''}>${escapeHtml(a.label)}</option>`).join('')}
+                  </select>
+                </label>
+                <div>
+                  <div class="between mono" style="font-size:11px;">
+                    <span>${state.lang === 'en' ? 'Weight X' : 'Vikt X'}</span>
+                    <strong>${Number(state.pareto.weightX).toFixed(1)}x</strong>
+                  </div>
+                  <input type="range" min="0.2" max="3.0" step="0.1" value="${state.pareto.weightX}" oninput="state.pareto.weightX=parseFloat(this.value);saveStateOnly();render();">
+                </div>
+                <div>
+                  <div class="between mono" style="font-size:11px;">
+                    <span>${state.lang === 'en' ? 'Weight Y' : 'Vikt Y'}</span>
+                    <strong>${Number(state.pareto.weightY).toFixed(1)}x</strong>
+                  </div>
+                  <input type="range" min="0.2" max="3.0" step="0.1" value="${state.pareto.weightY}" oninput="state.pareto.weightY=parseFloat(this.value);saveStateOnly();render();">
+                </div>
+              </div>
+
+              <div class="pareto-plot">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:18px 18px 24px 34px;width:calc(100% - 52px);height:calc(100% - 42px);pointer-events:none;">
+                  ${paretoRes.frontierSorted.length > 1 ? `
+                    <polyline
+                      fill="none"
+                      stroke="#059669"
+                      stroke-width="1.4"
+                      stroke-dasharray="2.5 1.5"
+                      points="${paretoRes.frontierSorted.map((pt) => {
+                        const px = Math.max(4, Math.min(96, ((pt.xVal - 1) / 4) * 100));
+                        const py = Math.max(4, Math.min(96, 100 - ((pt.yVal - 1) / 4) * 100));
+                        return `${px},${py}`;
+                      }).join(' ')}"
+                    />
+                  ` : ''}
+                </svg>
+                ${paretoRes.items.map((pt) => {
+                  const leftPct = 8 + Math.max(0, Math.min(1, (pt.xVal - 1) / 4)) * 84;
+                  const bottomPct = 12 + Math.max(0, Math.min(1, (pt.yVal - 1) / 4)) * 78;
+                  return `
+                    <div
+                      class="pareto-point ${pt.isFrontier ? 'frontier' : ''}"
+                      style="left:${leftPct}%;bottom:${bottomPct}%;"
+                      title="${escapeHtml(pt.label)} (${escapeHtml(axXObj.label)}: ${pt.xVal}, ${escapeHtml(axYObj.label)}: ${pt.yVal}, Index: ${pt.weightedIndex})"
+                    >
+                      ${pt.isFrontier ? '★ ' : ''}${escapeHtml(pt.label)} (${pt.weightedIndex})
+                    </div>
+                  `;
+                }).join('')}
+                <div class="mono" style="position:absolute;left:36px;bottom:5px;font-size:10px;color:var(--ink-secondary);">
+                  X: ${escapeHtml(axXObj.label)} (1 → 5)
+                </div>
+                <div class="mono" style="position:absolute;left:6px;top:16px;font-size:10px;color:var(--ink-secondary);writing-mode:vertical-rl;transform:rotate(180deg);">
+                  Y: ${escapeHtml(axYObj.label)}
+                </div>
+              </div>
+            </div>
+
+            <form id="pareto-add-form" class="row-gap">
+              <input id="pa-label" type="text" placeholder="${state.lang === 'en' ? 'New candidate / option...' : 'Nytt alternativ / kandidat...'}" style="flex:1.4;min-width:160px;">
+              <label class="field" style="width:82px;">Impact<input id="pa-imp" type="number" min="1" max="5" step="0.1" value="4.2"></label>
+              <label class="field" style="width:82px;">Effort<input id="pa-eff" type="number" min="1" max="5" step="0.1" value="2.2"></label>
+              <label class="field" style="width:82px;">Speed<input id="pa-spd" type="number" min="1" max="5" step="0.1" value="3.8"></label>
+              <label class="field" style="width:82px;">Risk<input id="pa-rsk" type="number" min="1" max="5" step="0.1" value="2.0"></label>
+              <button type="submit" class="tactile-btn btn-violet">+ ${state.lang === 'en' ? 'Add point' : 'Lägg till punkt'}</button>
+            </form>
+          </div>
+
+          <!-- (c) Structured Red Team & 5-Whys Counterargument Builder Linked to Graph Nodes -->
+          <div class="studio-card stack" style="gap:12px;">
+            <div class="between">
+              <div>
+                <h2 style="font-size:20px;">${escapeHtml(t('redTeamBuilderTitle'))}</h2>
+                <div style="font-size:12px;color:var(--ink-secondary);">
+                  ${escapeHtml(t('redTeamBuilderSubtitle'))}
+                </div>
+              </div>
+              <span class="pill mono">${state.redTeamItems.length} ${state.lang === 'en' ? 'analyses' : 'analyser'}</span>
+            </div>
+
+            <form id="redteam-5whys-form" class="stack" style="gap:10px;">
+              <div class="grid-2" style="gap:10px;">
+                <label class="field">${state.lang === 'en' ? 'Linked Graph Node' : 'Kopplad grafnod'}
+                  <select id="rt5-node">
+                    ${state.mind.nodes.map((n) => `<option value="${n.id}" ${selected && selected.id === n.id ? 'selected' : ''}>[${escapeHtml(n.type)}] ${escapeHtml(n.text)}</option>`).join('')}
+                  </select>
+                </label>
+                <div class="grid-2" style="gap:8px;">
+                  <label class="field">${state.lang === 'en' ? 'Likelihood (1-5)' : 'Sannolikhet (1-5)'}
+                    <input id="rt5-lik" type="number" min="1" max="5" value="3">
+                  </label>
+                  <label class="field">${state.lang === 'en' ? 'Impact (1-5)' : 'Påverkan (1-5)'}
+                    <input id="rt5-imp" type="number" min="1" max="5" value="4">
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:10px;">
+                <input id="rt5-arg" type="text" placeholder="${state.lang === 'en' ? 'Strongest Red Team counterargument...' : 'Starkaste Red Team-motargumentet...'}">
+                <input id="rt5-blind" type="text" placeholder="${state.lang === 'en' ? 'Hidden blind spot / assumption...' : 'Dold blind fläck / antagande...'}">
+              </div>
+
+              <div class="grid-3" style="gap:8px;">
+                <input id="rt5-w1" type="text" placeholder="Why 1 / Varför 1...">
+                <input id="rt5-w2" type="text" placeholder="Why 2 / Varför 2...">
+                <input id="rt5-w3" type="text" placeholder="Why 3–5 (Root cause / Grundorsak)...">
+              </div>
+
+              <div class="between" style="gap:10px;">
+                <input id="rt5-mit" type="text" placeholder="${state.lang === 'en' ? 'Mitigation steps (or click Generate Mitigations)...' : 'Motåtgärder (eller klicka Generera motåtgärder)...'}" style="flex:1;min-width:220px;">
+                <button
+                  type="button"
+                  onclick="const g=synthesizeMitigations(document.getElementById('rt5-node').selectedOptions[0]?.text||'', document.getElementById('rt5-arg').value, document.getElementById('rt5-blind').value, document.getElementById('rt5-w3').value, Number(document.getElementById('rt5-lik').value||3)*Number(document.getElementById('rt5-imp').value||4));const inp=document.getElementById('rt5-mit');if(inp)inp.value=g.join(' ; ');showToast(state.lang==='en'?'Mitigation steps generated!':'Motåtgärder genererade!','info');"
+                  class="tactile-btn"
+                >
+                  ${escapeHtml(t('generateMitigation'))}
+                </button>
+                <button type="submit" class="tactile-btn btn-violet">
+                  + ${state.lang === 'en' ? 'Save & Link Node' : 'Spara & Koppla nod'}
+                </button>
+              </div>
+            </form>
+
+            <div class="grid-2">
+              ${state.redTeamItems.map((rt) => {
+                const sevScore = Number(rt.severity ?? (Number(rt.likelihood || 3) * Number(rt.impact || 3)));
+                const steps = Array.isArray(rt.mitigationSteps) && rt.mitigationSteps.length
+                  ? rt.mitigationSteps
+                  : (rt.responsePlan ? [rt.responsePlan] : []);
+                return `
+                  <div class="studio-subtle stack" style="gap:6px;font-size:12.5px;">
+                    <div class="between">
+                      <strong style="font-size:14px;">${escapeHtml(rt.targetName)}</strong>
+                      <span class="pill mono" style="font-weight:700;border-color:${sevScore >= 15 ? '#e11d48' : '#7c3aed'};color:${sevScore >= 15 ? '#e11d48' : '#7c3aed'};">
+                        ${state.lang === 'en' ? 'Severity' : 'Sårbarhet'} ${sevScore}/25
+                      </span>
+                    </div>
+                    <div><strong>${state.lang === 'en' ? 'Counterargument' : 'Motargument'}:</strong> ${escapeHtml(rt.counterargument)}</div>
+                    <div style="color:var(--ink-secondary);"><strong>${state.lang === 'en' ? 'Blind spot' : 'Blind fläck'}:</strong> ${escapeHtml(rt.blindSpot)}</div>
+                    ${(rt.why1 || rt.why2 || rt.why3 || rt.whysChain) ? `
+                      <div class="mono" style="font-size:11px;color:var(--ink-secondary);">
+                        5-Whys: ${escapeHtml([rt.why1, rt.why2, rt.why3].filter(Boolean).join(' -> ') || rt.whysChain)}
+                      </div>
+                    ` : ''}
+                    <div style="border-top:1px solid var(--border-soft);padding-top:5px;">
+                      <div class="mono" style="font-size:10.5px;color:#059669;margin-bottom:3px;">${state.lang === 'en' ? 'MITIGATION STEPS' : 'MOTÅTGÄRDER'}</div>
+                      ${steps.map((st) => `<div style="font-size:12px;">• ${escapeHtml(st)}</div>`).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Weighted Decision Matrix, Profiles, Sensitivity & Scenario Snapshots -->
+          <div class="studio-card stack" style="gap:12px;">
+            <div class="between">
+              <div>
+                <h2 style="font-size:20px;">Weighted Decision Matrix, Profiles & Sensitivity</h2>
+                <div style="font-size:12px;color:var(--ink-secondary);">
+                  Välj viktningsprofil, anpassa kriterier, testa känslighet och spara scenario-snapshots.
+                </div>
+              </div>
+              <div class="row-gap">
+                ${Object.entries(WEIGHT_PROFILES).map(([key, p]) => `
+                  <button
+                    type="button"
+                    onclick="applyWeightProfile('${key}')"
+                    class="tactile-btn ${state.matrix.activeProfile === key ? 'btn-violet' : ''}"
+                    style="padding:5px 10px;font-size:11.5px;"
+                  >
+                    ${escapeHtml(p.label)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="studio-subtle grid-2" style="align-items:center;">
+              <div>
+                <div class="between mono" style="font-size:11.5px;">
+                  <span>Sensitivity Shift (Impact vs. Speed)</span>
+                  <strong style="color:#7c3aed;">${state.matrix.scenarioShift >= 0 ? '+' : ''}${Number(state.matrix.scenarioShift).toFixed(1)}</strong>
+                </div>
+                <input
+                  type="range"
+                  min="-1.0"
+                  max="1.0"
+                  step="0.1"
+                  value="${state.matrix.scenarioShift}"
+                  oninput="state.matrix.scenarioShift=parseFloat(this.value);saveStateOnly();render();"
+                >
+              </div>
+              <div class="row-gap" style="justify-content:flex-end;">
+                <input id="snap-label-input" type="text" placeholder="Namn på scenario-snapshot..." style="max-width:210px;">
+                <button type="button" onclick="saveMatrixSnapshot(document.getElementById('snap-label-input').value)" class="tactile-btn btn-violet">
+                  📸 Spara Snapshot
+                </button>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <form id="matrix-add-opt-form" class="row-gap">
+                <input id="mo-name" type="text" placeholder="Nytt alternativ..." style="flex:1;min-width:140px;">
+                <input id="mo-notes" type="text" placeholder="Notering..." style="flex:1;min-width:140px;">
+                <button type="submit" class="tactile-btn btn-violet">+ Alternativ</button>
+              </form>
+              <form id="matrix-add-crit-form" class="row-gap">
+                <input id="mc-label" type="text" placeholder="Nytt kriterium..." style="flex:1;min-width:160px;">
+                <button type="submit" class="tactile-btn">+ Kriterium</button>
+              </form>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr class="mono" style="font-size:11.5px;color:var(--ink-secondary);">
+                    <th>Alternativ / Option</th>
+                    ${state.matrix.criteria.map((c) => `
+                      <th style="text-align:center;">
+                        ${escapeHtml(c.label)}<br>
+                        <span style="color:#7c3aed;">(${Number(effWeights[c.key] ?? 1).toFixed(1)}x)</span>
+                      </th>
+                    `).join('')}
+                    <th style="text-align:center;">Råsnitt</th>
+                    <th style="text-align:right;">Viktad</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${scoredOpts.map((opt) => {
+                    const top = maxWeighted !== null && opt.calc.weighted === maxWeighted && scoredOpts.length > 1;
+                    return `
+                      <tr style="${top ? 'background:rgba(124,58,237,0.08);' : ''}">
+                        <td>
+                          <div class="row-gap">
+                            <strong>${escapeHtml(opt.name)}</strong>
+                            ${top ? '<span class="pill mono" style="background:#7c3aed;color:#fff;border-color:#7c3aed;">★ TOPP</span>' : ''}
+                          </div>
+                          <div style="font-size:11.5px;color:var(--ink-secondary);">${escapeHtml(opt.notes || '')}</div>
+                        </td>
+                        ${state.matrix.criteria.map((c) => `
+                          <td style="text-align:center;">
+                            <select
+                              aria-label="${escapeHtml(opt.name)} ${escapeHtml(c.label)}"
+                              onchange="pushUndo();const t=state.matrix.options.find(x=>x.id==='${opt.id}');if(t){t.scores['${c.key}']=Number(this.value);updateAndRender('Poäng uppdaterad','success');}"
+                              class="mono"
+                              style="width:auto;padding:4px 6px;font-size:12px;"
+                            >
+                              ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${(opt.scores[c.key] ?? 3) === n ? 'selected' : ''}>${n}</option>`).join('')}
+                            </select>
+                          </td>
+                        `).join('')}
+                        <td class="mono" style="text-align:center;font-size:12px;color:var(--ink-secondary);">${opt.calc.rawAvg.toFixed(2)}</td>
+                        <td class="mono" style="text-align:right;font-weight:700;color:#7c3aed;">${opt.calc.weighted.toFixed(2)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            ${state.matrix.snapshots.length ? `
+              <div class="row-gap" style="font-size:12px;">
+                <span class="mono" style="font-size:11px;color:var(--ink-secondary);">SNAPSHOTS:</span>
+                ${state.matrix.snapshots.map((sn) => `
+                  <span class="pill mono">${escapeHtml(sn.label)} -> <strong>${escapeHtml(sn.winnerName)}</strong> (${Number(sn.topScore).toFixed(2)})</span>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Red Team Counterargument Lab + Trade-Off / Pareto Map -->
+          <div class="grid-2">
+            <div class="studio-card stack" style="gap:12px;">
+              <h2 style="font-size:19px;">Red Team — Motargument & Blinda Fläckar</h2>
+
+              <form id="redteam-create-form" class="stack" style="gap:8px;">
+                <div class="grid-2" style="gap:8px;">
+                  <input id="rtm-target" type="text" placeholder="Vad utmanas? (idé, val, plan)">
+                  <label class="field" style="flex-direction:row;align-items:center;gap:6px;">
+                    <span>Allvarlighetsgrad (1-5)</span>
+                    <input id="rtm-sev" type="number" min="1" max="5" value="4" style="width:72px;">
+                  </label>
+                </div>
+                <input id="rtm-arg" type="text" placeholder="Starkaste motargumentet / counterargument...">
+                <input id="rtm-blind" type="text" placeholder="Blind fläck / dolt antagande...">
+                <input id="rtm-resp" type="text" placeholder="Hur testar eller hanterar vi invändningen?">
+                <button type="submit" class="tactile-btn btn-violet">+ Lägg till Red Team-kort</button>
+              </form>
+
+              <div class="stack" style="gap:8px;">
+                ${state.redTeamItems.map((rt) => `
+                  <div class="studio-subtle stack" style="gap:5px;font-size:12.5px;">
+                    <div class="between">
+                      <strong>Mot: ${escapeHtml(rt.targetName)}</strong>
+                      <span class="pill mono">Allvar ${rt.severity}/5</span>
+                    </div>
+                    <div><strong>Motargument:</strong> ${escapeHtml(rt.counterargument)}</div>
+                    <div style="color:var(--ink-secondary);"><strong>Blind fläck:</strong> ${escapeHtml(rt.blindSpot)}</div>
+                    <div class="mono" style="font-size:11.5px;color:#7c3aed;">Svar / Test: ${escapeHtml(rt.responsePlan)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="studio-card stack" style="gap:12px;">
+              <h2 style="font-size:19px;">Trade-Off & Pareto Map — Motstridiga Mål</h2>
+
+              <form id="tradeoff-create-form" class="stack" style="gap:8px;">
+                <div class="grid-2" style="gap:8px;">
+                  <input id="tof-a" type="text" placeholder="Mål A (t.ex. Snabbhet)">
+                  <input id="tof-b" type="text" placeholder="Mål B (t.ex. Djup & Kvalitet)">
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <label class="field">Vikt / Nivå Mål A (1-5)<input id="tof-sa" type="number" min="1" max="5" value="4"></label>
+                  <label class="field">Vikt / Nivå Mål B (1-5)<input id="tof-sb" type="number" min="1" max="5" value="4"></label>
+                </div>
+                <input id="tof-rule" type="text" placeholder="Avvägningsprincip / kompromissregel...">
+                <button type="submit" class="tactile-btn btn-violet">+ Spara Trade-Off</button>
+              </form>
+
+              <div class="stack" style="gap:8px;">
+                ${state.tradeOffs.map((tf) => `
+                  <div class="studio-subtle stack" style="gap:5px;font-size:12.5px;">
+                    <div class="between">
+                      <strong>${escapeHtml(tf.goalA)} ↔ ${escapeHtml(tf.goalB)}</strong>
+                      <span class="pill mono">A:${tf.scoreA}/5 · B:${tf.scoreB}/5</span>
+                    </div>
+                    <div style="color:var(--ink-secondary);"><strong>Princip:</strong> ${escapeHtml(tf.compromiseRule)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Pre-Mortem & 5 Whys Risk Lab -->
+          <div class="studio-card stack" style="gap:12px;">
+            <h2 style="font-size:20px;">Pre-Mortem & 5 Whys Risk Lab</h2>
+
+            <form id="risk-create-form" class="grid-2" style="gap:10px;">
+              <input id="rk-title" type="text" placeholder="Risk eller misslyckandescenario...">
+              <div class="row-gap">
+                <select id="rk-kind" style="flex:1;">
+                  <option value="Pre-Mortem">Pre-Mortem</option>
+                  <option value="5 Whys">5 Whys</option>
+                </select>
+                <label class="field" style="flex-direction:row;align-items:center;gap:4px;">
+                  <span>Lik</span>
+                  <input id="rk-lik" type="number" min="1" max="5" value="3" style="width:58px;">
+                </label>
+                <label class="field" style="flex-direction:row;align-items:center;gap:4px;">
+                  <span>Allvar</span>
+                  <input id="rk-imp" type="number" min="1" max="5" value="4" style="width:58px;">
+                </label>
+              </div>
+              <input id="rk-mit" type="text" placeholder="Motåtgärd / mitigation...">
+              <input id="rk-linked" type="text" placeholder="Kopplad idé eller milstolpe...">
+              <input id="rk-whys" type="text" placeholder="5 Whys-kedja / grundorsak..." style="grid-column:1/-1;">
+              <div style="grid-column:1/-1;display:flex;justify-content:flex-end;">
+                <button type="submit" class="tactile-btn btn-violet">+ Spara risk</button>
+              </div>
+            </form>
+
+            <div class="grid-2">
+              ${state.risks.map((rk) => `
+                <div class="studio-subtle stack" style="gap:6px;">
+                  <div class="between">
+                    <span class="pill mono">${escapeHtml(rk.kind)}</span>
+                    <span class="pill mono" style="font-weight:700;">Risk ${rk.likelihood * rk.impact}/25</span>
+                  </div>
+                  <strong style="font-size:15px;">${escapeHtml(rk.title)}</strong>
+                  <div style="font-size:12.5px;color:var(--ink-secondary);"><strong>Motåtgärd:</strong> ${escapeHtml(rk.mitigation)}</div>
+                  <div style="font-size:12px;color:var(--ink-secondary);"><strong>5 Whys:</strong> ${escapeHtml(rk.whysChain)}</div>
+                  <div class="mono" style="font-size:11px;color:#7c3aed;">Kopplad: ${escapeHtml(rk.linkedItem)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBuildTab() {
+      const q = uiState.milestoneSearch.trim().toLowerCase();
+      const filtered = state.milestones.filter((m) => {
+        const sOk = uiState.milestoneStatusFilter === 'ALL' || m.status === uiState.milestoneStatusFilter;
+        const qOk = !q ||
+          m.title.toLowerCase().includes(q) ||
+          m.project.toLowerCase().includes(q) ||
+          m.metricName.toLowerCase().includes(q);
+        return sOk && qOk;
+      });
+
+      const accuracies = state.milestones.map((m) => calcForecastAccuracy(m.forecastVal, m.actualVal).accuracyPct);
+      const avgAccuracy = accuracies.length
+        ? (accuracies.reduce((a, b) => a + b, 0) / accuracies.length).toFixed(1)
+        : '0.0';
+      const shippedCount = state.milestones.filter((m) => m.status.startsWith('Shipped')).length;
+      const sp = state.sprint;
+
+      return `
+        <div class="stack">
+          <div class="grid-4">
+            <div class="studio-card">
+              <div class="mono" style="font-size:11px;color:var(--ink-secondary);">SHIPPED MILSTOLPAR</div>
+              <div class="mono" style="font-size:24px;font-weight:700;color:#059669;margin-top:4px;">${shippedCount}/${state.milestones.length}</div>
+            </div>
+            <div class="studio-card">
+              <div class="mono" style="font-size:11px;color:var(--ink-secondary);">PROGNOS-TRÄFFSÄKERHET</div>
+              <div class="mono" style="font-size:24px;font-weight:700;color:#059669;margin-top:4px;">${avgAccuracy}%</div>
+            </div>
+            <div class="studio-card">
+              <div class="mono" style="font-size:11px;color:var(--ink-secondary);">SPRINTPASS</div>
+              <div class="mono" style="font-size:24px;font-weight:700;margin-top:4px;">${sp.sessions.length}</div>
+            </div>
+            <div class="studio-card">
+              <div class="mono" style="font-size:11px;color:var(--ink-secondary);">AKTIV FAS</div>
+              <div class="mono" style="font-size:20px;font-weight:700;margin-top:6px;">${sp.phase === 'break' ? 'PAUS (' + sp.breakMinutes + 'm)' : 'FOKUS (' + sp.workMinutes + 'm)'}</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);">
+            <div class="studio-card stack" style="gap:10px;">
+              <div class="between">
+                <h2 style="font-size:19px;">Sprint Timer & Pre/Post Log</h2>
+                <button
+                  type="button"
+                  onclick="state.sprint.soundEnabled=!state.sprint.soundEnabled;saveStateOnly();render();"
+                  class="tactile-btn mono"
+                  style="padding:4px 9px;font-size:11px;"
+                >
+                  ${sp.soundEnabled ? '🔔 Chime ON' : '🔕 Chime OFF'}
+                </button>
+              </div>
+
+              <div class="row-gap">
+                <button type="button" onclick="state.sprint.phase='work';state.sprint.elapsedSeconds=0;state.sprint.running=false;stopSprintTimerInterval();saveStateOnly();render();" class="tactile-btn ${sp.phase === 'work' ? 'btn-emerald' : ''}" style="flex:1;font-size:12px;">Work / Fokus</button>
+                <button type="button" onclick="state.sprint.phase='break';state.sprint.elapsedSeconds=0;state.sprint.running=false;stopSprintTimerInterval();saveStateOnly();render();" class="tactile-btn ${sp.phase === 'break' ? 'btn-emerald' : ''}" style="flex:1;font-size:12px;">Break / Paus</button>
+              </div>
+
+              <div class="row-gap">
+                ${[15, 25, 45].map((mins) => `
+                  <button
+                    type="button"
+                    onclick="if(state.sprint.phase==='break'){state.sprint.breakMinutes=${mins};}else{state.sprint.workMinutes=${mins};}state.sprint.elapsedSeconds=0;state.sprint.running=false;stopSprintTimerInterval();saveStateOnly();render();"
+                    class="tactile-btn mono"
+                    style="flex:1;padding:5px 8px;font-size:11.5px;"
+                  >
+                    ${mins}m
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="studio-subtle" style="text-align:center;padding:16px 12px;">
+                <div id="sp-clock-text" class="mono" style="font-size:42px;font-weight:700;color:#059669;letter-spacing:2px;">
+                  ${escapeHtml(getSprintClockText())}
+                </div>
+                <div style="font-size:12px;color:var(--ink-secondary);margin-top:4px;">
+                  ${sp.running ? 'Timer igång...' : 'Redo'}
+                </div>
+              </div>
+
+              <label class="field">Fokusuppgift / Task
+                <input id="sp-task-input" type="text" value="${escapeHtml(sp.focusTask)}" onchange="state.sprint.focusTask=this.value;saveStateOnly();">
+              </label>
+
+              <div class="studio-subtle grid-2" style="gap:8px;font-size:12px;">
+                <div>
+                  <div class="mono" style="font-size:10.5px;color:var(--ink-secondary);margin-bottom:4px;">PRE / FÖRE</div>
+                  <label class="field">Energi (1-5)
+                    <select onchange="state.sprint.energyBefore=Number(this.value);saveStateOnly();">
+                      ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${sp.energyBefore === n ? 'selected' : ''}>${n}</option>`).join('')}
+                    </select>
+                  </label>
+                  <label class="field" style="margin-top:4px;">Fokus (1-5)
+                    <select onchange="state.sprint.focusBefore=Number(this.value);saveStateOnly();">
+                      ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${sp.focusBefore === n ? 'selected' : ''}>${n}</option>`).join('')}
+                    </select>
+                  </label>
+                </div>
+                <div>
+                  <div class="mono" style="font-size:10.5px;color:#059669;margin-bottom:4px;">POST / EFTER</div>
+                  <label class="field">Energi (1-5)
+                    <select id="sp-energy-after">
+                      ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${sp.energyBefore === n ? 'selected' : ''}>${n}</option>`).join('')}
+                    </select>
+                  </label>
+                  <label class="field" style="margin-top:4px;">Fokus (1-5)
+                    <select id="sp-focus-after">
+                      ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${sp.focusBefore === n ? 'selected' : ''}>${n}</option>`).join('')}
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="row-gap">
+                ${!sp.running
+                  ? `<button type="button" onclick="startSprintTimer()" class="tactile-btn btn-emerald" style="flex:1;">▶ Start</button>`
+                  : `<button type="button" onclick="pauseSprintTimer()" class="tactile-btn btn-primary" style="flex:1;">❚❚ Pause</button>`
+                }
+                <button type="button" onclick="finishAndLogSprint('Pass loggat')" class="tactile-btn mono">✓ Log</button>
+                <button type="button" onclick="resetSprintTimer()" class="tactile-btn">↺ Reset</button>
+              </div>
+
+              <div class="stack" style="gap:6px;max-height:135px;overflow-y:auto;">
+                ${sp.sessions.slice(0, 6).map((s) => {
+                  const eD = s.energyAfter - s.energyBefore;
+                  const fD = s.focusAfter - s.focusBefore;
+                  return `
+                    <div class="studio-subtle between" style="padding:8px 10px;font-size:12px;">
+                      <span><strong>${escapeHtml(s.task)}</strong> (${s.durationMin}m)</span>
+                      <span class="mono" style="font-size:11px;color:#059669;">E ${eD >= 0 ? '+' + eD : eD} · F ${fD >= 0 ? '+' + fD : fD}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="studio-card stack" style="gap:12px;">
+              <h2 style="font-size:19px;">Measurable Milestones, Forecast vs. Actual & Shipping Log</h2>
+
+              <form id="milestone-create-form" class="grid-2" style="gap:8px;">
+                <input id="ms-title" type="text" placeholder="Milstolpe / leverans...">
+                <input id="ms-project" type="text" placeholder="Projekt...">
+                <input id="ms-metric" type="text" placeholder="Mätvärde (t.ex. Svarstid ms, % klara)...">
+                <div class="row-gap">
+                  <select id="ms-status" style="flex:1;">
+                    ${MILESTONE_STATUSES.map((st) => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('')}
+                  </select>
+                  <input id="ms-unit" type="text" value="enheter" placeholder="Enhet" style="width:90px;">
+                </div>
+                <div class="grid-3" style="gap:6px;">
+                  <label class="field">Baseline<input id="ms-base" type="number" step="any" value="10"></label>
+                  <label class="field">Nuvarande<input id="ms-curr" type="number" step="any" value="14"></label>
+                  <label class="field">Mål<input id="ms-targ" type="number" step="any" value="15"></label>
+                </div>
+                <div class="grid-3" style="gap:6px;">
+                  <label class="field">Prognos / Forecast<input id="ms-fore" type="number" step="any" value="14"></label>
+                  <label class="field">Utfall / Actual<input id="ms-act" type="number" step="any" value="14"></label>
+                  <label class="field">Friktion (1-5)<input id="ms-fric" type="number" min="1" max="5" value="2"></label>
+                </div>
+                <input id="ms-block" type="text" placeholder="Hinder / blockerare...">
+                <input id="ms-proof" type="text" placeholder="Shipping log / vad som skeppades...">
+                <div style="grid-column:1/-1;display:flex;justify-content:flex-end;">
+                  <button type="submit" class="tactile-btn btn-emerald">+ Spara milstolpe</button>
+                </div>
+              </form>
+
+              <div class="between">
+                <input
+                  type="text"
+                  value="${escapeHtml(uiState.milestoneSearch)}"
+                  oninput="uiState.milestoneSearch=this.value;render();"
+                  placeholder="Sök milstolpe..."
+                  style="max-width:220px;"
+                >
+                <div class="row-gap">
+                  ${['ALL', ...MILESTONE_STATUSES].map((st) => `
+                    <button
+                      type="button"
+                      onclick="uiState.milestoneStatusFilter='${escapeAttr(st)}';render();"
+                      class="tactile-btn ${uiState.milestoneStatusFilter === st ? 'btn-emerald' : ''}"
+                      style="padding:4px 8px;font-size:11px;"
+                    >
+                      ${st === 'ALL' ? 'Alla' : st.split(' / ')[0]}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="stack" style="gap:10px;">
+                ${filtered.map((ms) => {
+                  const delta = calcDeltaInfo(ms.baselineVal, ms.currentVal);
+                  const acc = calcForecastAccuracy(ms.forecastVal, ms.actualVal);
+                  return `
+                    <div class="studio-subtle stack" style="gap:6px;">
+                      <div class="between">
+                        <div>
+                          <strong style="font-size:15px;">${escapeHtml(ms.title)}</strong>
+                          <span style="font-size:12px;color:var(--ink-secondary);margin-left:6px;">· ${escapeHtml(ms.project)}</span>
+                        </div>
+                        <select
+                          aria-label="Milstolpestatus"
+                          onchange="pushUndo();const item=state.milestones.find(x=>x.id==='${ms.id}');if(item){item.status=this.value;updateAndRender('Status uppdaterad','success');}"
+                          class="mono"
+                          style="width:auto;padding:4px 8px;font-size:11px;font-weight:600;"
+                        >
+                          ${MILESTONE_STATUSES.map((st) => `<option value="${escapeHtml(st)}" ${ms.status === st ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+                        </select>
+                      </div>
+
+                      <div class="row-gap mono" style="font-size:11px;">
+                        <span class="pill">${escapeHtml(ms.metricName)}: <strong>${ms.baselineVal} -> ${ms.currentVal} ${escapeHtml(ms.unit)}</strong> (${escapeHtml(delta.label)})</span>
+                        <span class="pill" style="color:#059669;font-weight:700;">Prognos vs. Utfall: ${escapeHtml(acc.summary)}</span>
+                        <span class="pill">Friktion ${ms.friction}/5</span>
+                      </div>
+
+                      <div style="font-size:12px;color:var(--ink-secondary);"><strong>Shipping log:</strong> ${escapeHtml(ms.shippedProof)}</div>
+                      <div style="font-size:12px;color:var(--ink-secondary);"><strong>Blockerare:</strong> ${escapeHtml(ms.blockerNote)}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResearchTab() {
+      const q = uiState.researchSearch.trim().toLowerCase();
+      const filtered = state.researchItems.filter((r) => {
+        const cOk = uiState.researchConfidenceFilter === 'ALL' || r.confidence === uiState.researchConfidenceFilter;
+        const qOk = !q ||
+          r.title.toLowerCase().includes(q) ||
+          r.hypothesis.toLowerCase().includes(q) ||
+          r.finding.toLowerCase().includes(q) ||
+          r.openQuestions.toLowerCase().includes(q);
+        return cOk && qOk;
+      });
+
+      const ideaLinks = ['Fri koppling', ...state.sparks.map((s) => s.title)];
+
+      return `
+        <div class="stack">
+          <form id="research-create-form" class="studio-card stack" style="gap:10px;">
+            <div class="between">
+              <h2 style="font-size:20px;">Research & Evidence Cards</h2>
+              <span class="pill mono">${state.researchItems.length} kort</span>
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <input id="rs-title" type="text" placeholder="Forskningskort titel...">
+              <select id="rs-linked">
+                ${ideaLinks.map((l) => `<option value="${escapeHtml(l)}">Koppling: ${escapeHtml(l)}</option>`).join('')}
+              </select>
+            </div>
+
+            <textarea id="rs-hyp" rows="2" placeholder="Hypotes & testupplägg..."></textarea>
+
+            <div class="grid-2" style="gap:10px;">
+              <input id="rs-method" type="text" placeholder="Bevis / testmetod...">
+              <input id="rs-finding" type="text" placeholder="Utfall / resultat...">
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <input id="rs-source" type="text" placeholder="Källa / referens...">
+              <input id="rs-quote" type="text" placeholder="Nyckelcitat / key quote...">
+            </div>
+
+            <input id="rs-openq" type="text" placeholder="Öppna frågor / open questions för vidare test...">
+
+            <div class="grid-4" style="gap:8px;">
+              <label class="field">Confidence
+                <select id="rs-conf">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </label>
+              <label class="field">Strength (1-5)<input id="rs-str" type="number" min="1" max="5" value="4"></label>
+              <label class="field">Feasibility (1-5)<input id="rs-feas" type="number" min="1" max="5" value="4"></label>
+              <label class="field">Risk / Cost (1-5)<input id="rs-rc" type="number" min="1" max="5" value="4"></label>
+            </div>
+
+            <div class="between">
+              <input id="rs-tags" type="text" placeholder="Taggar (kommaseparerade)..." style="max-width:340px;">
+              <button type="submit" class="tactile-btn btn-sky">+ Spara forskningskort</button>
+            </div>
+          </form>
+
+          <div class="between studio-card">
+            <input
+              type="text"
+              value="${escapeHtml(uiState.researchSearch)}"
+              oninput="uiState.researchSearch=this.value;render();"
+              placeholder="Sök hypotes, utfall, fråga..."
+              style="max-width:300px;"
+            >
+            <div class="row-gap">
+              ${['ALL', 'High', 'Medium', 'Low'].map((cf) => `
+                <button
+                  type="button"
+                  onclick="uiState.researchConfidenceFilter='${cf}';render();"
+                  class="tactile-btn ${uiState.researchConfidenceFilter === cf ? 'btn-sky' : ''}"
+                  style="padding:5px 10px;font-size:11.5px;"
+                >
+                  ${cf === 'ALL' ? 'Alla' : cf}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid-2">
+            ${filtered.map((item) => `
+              <article class="studio-card stack" style="gap:8px;">
+                <div class="between">
+                  <h3 style="font-size:16.5px;margin:0;">${escapeHtml(item.title)}</h3>
+                  <span class="pill mono" style="font-weight:700;">${escapeHtml(item.confidence)} · ${item.strength}/5</span>
+                </div>
+                <div style="font-size:13px;"><strong>Hypotes:</strong> ${escapeHtml(item.hypothesis)}</div>
+                <div style="font-size:12.5px;color:var(--ink-secondary);"><strong>Bevis / Test:</strong> ${escapeHtml(item.method)}</div>
+                <div style="font-size:12.5px;color:var(--ink-secondary);"><strong>Utfall:</strong> ${escapeHtml(item.finding)}</div>
+                <div class="studio-subtle" style="font-size:12px;font-style:italic;">
+                  "${escapeHtml(item.quote)}" — <span class="mono" style="font-style:normal;">${escapeHtml(item.sourceRef)}</span>
+                </div>
+                <div class="mono" style="font-size:11.5px;color:#0284c7;">
+                  Öppna frågor: ${escapeHtml(item.openQuestions)}
+                </div>
+                <div class="row-gap" style="font-size:11px;">
+                  ${item.tags.map((t) => `<span class="pill mono">#${escapeHtml(t)}</span>`).join('')}
+                  <span class="pill mono">Länk: ${escapeHtml(item.linkedIdea)}</span>
+                </div>
+                <div class="row-gap" style="padding-top:6px;border-top:1px solid var(--border-soft);">
+                  <button type="button" onclick="researchPromoteToIdea('${item.id}')" class="tactile-btn" style="padding:5px 10px;font-size:11.5px;">💡 Till Idé</button>
+                  <button type="button" onclick="researchPromoteToBuild('${item.id}')" class="tactile-btn" style="padding:5px 10px;font-size:11.5px;">🚧 Till Bygg</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+
+          <!-- Source Comparison Table -->
+          <div class="studio-card stack" style="gap:10px;">
+            <h2 style="font-size:19px;">Source Comparison Table</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr class="mono" style="font-size:11.5px;color:var(--ink-secondary);">
+                    <th>Källa & Kort</th>
+                    <th>Confidence</th>
+                    <th style="text-align:center;">Strength</th>
+                    <th style="text-align:center;">Feasibility</th>
+                    <th style="text-align:center;">Risk/Cost</th>
+                    <th style="text-align:right;">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.researchItems.map((r) => {
+                    const tot = Number(r.strength || 0) + Number(r.feasibility || 0) + Number(r.riskCost || 0);
+                    return `
+                      <tr>
+                        <td>
+                          <strong>${escapeHtml(r.title)}</strong>
+                          <div style="font-size:11.5px;color:var(--ink-secondary);">${escapeHtml(r.sourceRef)}</div>
+                        </td>
+                        <td class="mono" style="font-size:12px;">${escapeHtml(r.confidence)}</td>
+                        <td class="mono" style="text-align:center;">${r.strength}/5</td>
+                        <td class="mono" style="text-align:center;">${r.feasibility}/5</td>
+                        <td class="mono" style="text-align:center;">${r.riskCost}/5</td>
+                        <td class="mono" style="text-align:right;font-weight:700;color:#0284c7;">${tot}/15</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- A/B & Experiment Lab with Open Questions -->
+          <div class="studio-card stack" style="gap:12px;">
+            <h2 style="font-size:20px;">A/B & Experiment Lab (Variable · Baseline vs. Result · Delta · Keep/Adjust/Scrap)</h2>
+
+            <form id="exp-create-form" class="grid-2" style="gap:10px;">
+              <input id="ex-name" type="text" placeholder="Experimentets namn...">
+              <input id="ex-var" type="text" placeholder="Ändrad variabel (variable changed)...">
+              <input id="ex-hyp" type="text" placeholder="Hypotes...">
+              <div class="row-gap">
+                <label class="field" style="flex:1;">Baseline<input id="ex-base" type="number" step="any" value="50"></label>
+                <label class="field" style="flex:1;">Result<input id="ex-res" type="number" step="any" value="65"></label>
+                <label class="field" style="flex:1;">Unit<input id="ex-unit" type="text" value="%"></label>
+                <label class="field" style="flex:1;">Decision
+                  <select id="ex-dec">
+                    ${EXP_DECISIONS.map((d) => `<option value="${d}">${d}</option>`).join('')}
+                  </select>
+                </label>
+              </div>
+              <input id="ex-openq" type="text" placeholder="Kopplad öppen fråga / linked open question...">
+              <input id="ex-notes" type="text" placeholder="Anteckning om resultat...">
+              <div style="grid-column:1/-1;display:flex;justify-content:flex-end;">
+                <button type="submit" class="tactile-btn btn-sky">+ Logga A/B-experiment</button>
+              </div>
+            </form>
+
+            <div class="grid-2">
+              ${state.experiments.map((exp) => {
+                const d = calcDeltaInfo(exp.baselineMetric, exp.resultMetric);
+                return `
+                  <div class="studio-subtle stack" style="gap:6px;">
+                    <div class="between">
+                      <strong style="font-size:15px;">${escapeHtml(exp.name)}</strong>
+                      <span class="pill mono" style="font-weight:700;">${escapeHtml(exp.decision)}</span>
+                    </div>
+                    <div style="font-size:12.5px;color:var(--ink-secondary);"><strong>Variabel:</strong> ${escapeHtml(exp.variableChanged)}</div>
+                    <div style="font-size:12.5px;color:var(--ink-secondary);"><strong>Hypotes:</strong> ${escapeHtml(exp.hypothesis)}</div>
+                    <div class="row-gap mono" style="font-size:11px;">
+                      <span class="pill">Baseline ${exp.baselineMetric} ${escapeHtml(exp.unit)}</span>
+                      <span class="pill">Result <strong>${exp.resultMetric} ${escapeHtml(exp.unit)}</strong></span>
+                      <span class="pill" style="color:#0284c7;font-weight:700;">Delta: ${escapeHtml(d.label)}</span>
+                    </div>
+                    <div class="mono" style="font-size:11.5px;color:#0284c7;">Öppen fråga: ${escapeHtml(exp.openQuestion)}</div>
+                    <div style="font-size:12px;color:var(--ink-secondary);">${escapeHtml(exp.notes)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDevelopTab() {
+      return `
+        <div class="stack">
+          <div class="studio-card stack" style="gap:12px;">
+            <div class="between">
+              <div>
+                <h2 style="font-size:20px;">Measurable Habits & Weekly/Sprint Trends</h2>
+                <div style="font-size:12px;color:var(--ink-secondary);">
+                  Jämför baslinje mot aktuellt värde samt vecko-/sprinttrend över tid.
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="pushUndo();state.habits.forEach(h=>{h.prevActual=h.actual;h.weekSprintBaseline=h.weekSprintCurrent;});updateAndRender('Ny periodbas & trendbas sparad!','success');"
+                class="tactile-btn mono"
+                style="font-size:11.5px;"
+              >
+                ↻ Ny periodbas
+              </button>
+            </div>
+
+            <form id="habit-create-form" class="row-gap">
+              <input id="hb-name" type="text" placeholder="Ny vana eller mätvärde..." style="flex:1.5;min-width:150px;">
+              <select id="hb-cad" style="width:auto;">
+                <option value="Weekly / Vecka" selected>Weekly / Vecka</option>
+                <option value="Daily / Dagligen">Daily / Dagligen</option>
+              </select>
+              <input id="hb-unit" type="text" placeholder="Enhet..." style="width:105px;">
+              <input id="hb-target" type="number" min="1" value="5" style="width:80px;">
+              <input id="hb-wbase" type="number" min="0" value="2" title="Föregående vecka/sprint" style="width:85px;">
+              <button type="submit" class="tactile-btn btn-rose">+ Vana</button>
+            </form>
+
+            <div class="grid-3">
+              ${state.habits.map((h) => {
+                const baseDelta = calcDeltaInfo(h.prevActual, h.actual);
+                const wsDelta = calcDeltaInfo(h.weekSprintBaseline, h.weekSprintCurrent);
+                const eD = h.energyAfter - h.energyBefore;
+                const fD = h.focusAfter - h.focusBefore;
+                return `
+                  <div class="studio-subtle stack" style="gap:8px;font-size:12px;">
+                    <div class="between">
+                      <div>
+                        <strong style="font-size:14px;">${escapeHtml(h.name)}</strong>
+                        <div class="mono" style="font-size:11px;color:var(--ink-secondary);">${escapeHtml(h.cadence)} · Mål ${h.target} ${escapeHtml(h.unit)}</div>
+                      </div>
+                      <span class="mono" style="font-size:16px;font-weight:700;color:#e11d48;">${h.actual}</span>
+                    </div>
+
+                    <div class="between">
+                      <button type="button" onclick="pushUndo();const x=state.habits.find(i=>i.id==='${h.id}');if(x){x.actual=Math.max(0,x.actual-1);x.weekSprintCurrent=Math.max(0,x.weekSprintCurrent-1);updateAndRender('Minskade utfall','info');}" class="tactile-btn mono" style="padding:3px 9px;">-</button>
+                      <span class="mono" style="font-size:11px;">vs bas (${h.prevActual}): <strong>${escapeHtml(baseDelta.label)}</strong></span>
+                      <button type="button" onclick="pushUndo();const x=state.habits.find(i=>i.id==='${h.id}');if(x){x.actual+=1;x.weekSprintCurrent+=1;updateAndRender('Ökade utfall!','success');}" class="tactile-btn btn-rose mono" style="padding:3px 9px;">+</button>
+                    </div>
+
+                    <div class="mono" style="font-size:11px;color:#e11d48;">
+                      Vecko/Sprint-trend: ${h.weekSprintBaseline} -> ${h.weekSprintCurrent} (${escapeHtml(wsDelta.label)})
+                    </div>
+
+                    <div class="mono" style="font-size:11px;color:var(--ink-secondary);border-top:1px solid var(--border-soft);padding-top:6px;">
+                      Energi ${h.energyBefore}->${h.energyAfter} (${eD >= 0 ? '+' + eD : eD}) · Fokus ${h.focusBefore}->${h.focusAfter} (${fD >= 0 ? '+' + fD : fD})
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="studio-card stack" style="gap:12px;">
+            <h2 style="font-size:20px;">Retrospectives</h2>
+
+            <form id="retro-create-form" class="grid-2" style="gap:10px;">
+              <label class="field">Keep<input id="rt-keep" type="text" placeholder="Vad ska behållas?"></label>
+              <label class="field">Drop<input id="rt-drop" type="text" placeholder="Vad ska släppas?"></label>
+              <label class="field">Try<input id="rt-try" type="text" placeholder="Vad ska testas härnäst?"></label>
+              <label class="field">Surprises<input id="rt-surp" type="text" placeholder="Överraskningar..."></label>
+              <label class="field" style="grid-column:1/-1;">Next Experiment<input id="rt-next" type="text" placeholder="Konkret nästa experiment..."></label>
+              <div style="grid-column:1/-1;display:flex;justify-content:flex-end;">
+                <button type="submit" class="tactile-btn btn-rose">+ Spara retrospektiv</button>
+              </div>
+            </form>
+
+            <div class="stack" style="gap:10px;">
+              ${state.retrospectives.map((rt) => `
+                <div class="studio-subtle stack" style="gap:6px;font-size:12.5px;">
+                  <div class="mono" style="font-size:11px;color:var(--ink-secondary);">${escapeHtml(formatDateTime(rt.createdAt))}</div>
+                  <div class="grid-2" style="gap:8px;">
+                    <div><strong>Keep:</strong> ${escapeHtml(rt.keep)}</div>
+                    <div><strong>Drop:</strong> ${escapeHtml(rt.drop)}</div>
+                    <div><strong>Try:</strong> ${escapeHtml(rt.tryItem)}</div>
+                    <div><strong>Surprises:</strong> ${escapeHtml(rt.surprises)}</div>
+                  </div>
+                  <div><strong>Next Experiment:</strong> <span style="color:#e11d48;font-weight:600;">${escapeHtml(rt.nextExperiment)}</span></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompareTab() {
+      const cat = state.compare.category;
+      const pool = cat === 'milestones'
+        ? state.milestones.map((m) => ({
+            id: m.id,
+            title: m.title,
+            status: m.status,
+            effort: `Friktion ${m.friction}/5`,
+            risk: `Blockerare: ${m.blockerNote}`,
+            upside: `${m.metricName}: ${m.baselineVal} -> ${m.currentVal} ${m.unit}`,
+            forecastActual: calcForecastAccuracy(m.forecastVal, m.actualVal).summary,
+            linked: `Projekt: ${m.project}`
+          }))
+        : cat === 'research'
+          ? state.researchItems.map((r) => ({
+              id: r.id,
+              title: r.title,
+              status: `${r.confidence} · ${r.status}`,
+              effort: `Feasibility ${r.feasibility}/5`,
+              risk: `Risk/Cost ${r.riskCost}/5`,
+              upside: `Strength ${r.strength}/5 · ${r.finding}`,
+              forecastActual: `Hypotes: ${r.hypothesis}`,
+              linked: `Idé: ${r.linkedIdea} · Frågor: ${r.openQuestions}`
+            }))
+          : state.sparks.map((s) => ({
+              id: s.id,
+              title: s.title,
+              status: s.status,
+              effort: `Effort ${s.effort}/5`,
+              risk: `Begränsning: ${s.constraint}`,
+              upside: `Impact ${s.impact}/5 · Novelty ${s.novelty}/5 · Energy ${s.energy}/5`,
+              forecastActual: `Mekanik: ${s.mechanic}`,
+              linked: `Domän: ${s.domain} · Målgrupp: ${s.audience}`
+            }));
+
+      const selectedItems = pool.filter((p) => state.compare.selectedIds.includes(p.id)).slice(0, 3);
+      const pendingRestore = state.compare.pendingRestoreData;
+
+      const unverifiedRes = state.researchItems.filter((r) => !r.status.startsWith('Verified')).length;
+      const nonKeepExp = state.experiments.filter((e) => e.decision !== 'Keep').length;
+
+      return `
+        <div class="stack">
+          <div class="studio-card between">
+            <div>
+              <h2 style="font-size:20px;">Export, Plain-Text Summary, JSON Backup & Confirmed Restore</h2>
+              <div style="font-size:12px;color:var(--ink-secondary);">
+                Exportera Markdown, ren sammanfattning eller JSON-backup, och återställ med bekräftelse.
+              </div>
+            </div>
+            <div class="row-gap">
+              <button type="button" onclick="downloadTextOrMarkdown(generateMarkdownReport(), 'memini-omega-max-' + new Date().toISOString().slice(0,10) + '.md', 'text/markdown;charset=utf-8');showToast('Markdown (.MD) nedladdad!','success');" class="tactile-btn btn-teal mono">⬇ .MD</button>
+              <button type="button" onclick="copyTextToClipboard(generateMarkdownReport(), 'Markdown-rapport')" class="tactile-btn mono">📋 Kopiera .MD</button>
+              <button type="button" onclick="downloadTextOrMarkdown(generatePlainTextSummary(), 'memini-omega-max-summary-' + new Date().toISOString().slice(0,10) + '.txt', 'text/plain;charset=utf-8');showToast('Sammanfattning (.TXT) nedladdad!','success');" class="tactile-btn mono">⬇ .TXT</button>
+              <button type="button" onclick="copyTextToClipboard(generatePlainTextSummary(), 'Sammanfattning')" class="tactile-btn mono">📋 Kopiera .TXT</button>
+              <button type="button" onclick="exportFullJson()" class="tactile-btn mono">⬇ JSON</button>
+              <label class="tactile-btn mono" style="cursor:pointer;">
+                ⬆ Restore JSON
+                <input type="file" accept=".json,application/json" onchange="stageJsonRestoreFile(this.files[0]);this.value='';" style="display:none;">
+              </label>
+              <button type="button" onclick="resetToSeedData()" class="tactile-btn mono" style="color:#e11d48;">↺ Reset</button>
+            </div>
+          </div>
+
+          ${pendingRestore ? `
+            <div class="confirm-box stack" style="gap:10px;">
+              <div class="between">
+                <strong style="font-size:15px;">Bekräfta återställning från "${escapeHtml(pendingRestore.fileName)}"</strong>
+                <span class="pill mono">Säkerhetsbekräftelse</span>
+              </div>
+              <div class="mono" style="font-size:12px;">
+                Innehåller: ${pendingRestore.sparksCount} idéer · ${pendingRestore.milestonesCount} milstolpar · ${pendingRestore.researchCount} forskningskort. Nuvarande läge sparas i Undo.
+              </div>
+              <div class="row-gap">
+                <button type="button" onclick="confirmStagedJsonRestore()" class="tactile-btn btn-teal">✓ Bekräfta & återställ nu</button>
+                <button type="button" onclick="cancelStagedJsonRestore()" class="tactile-btn">✕ Avbryt</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="grid-4">
+            <div class="studio-card">
+              <div class="mono" style="font-size:11px;color:var(--ink-secondary);">STUDIO COMPLETENESS</div>
+              <div class="mono" style="font-size:22px;font-weight:700;color:#0d9488;margin-top:4px;">6 / 6 MODULER</div>
+            </div>
+            <div class="studio-card">
+              <div class="mono" style="font-size:11px;color:var(--ink-secondary);">RED TEAM & PARETO</div>
+              <div class="mono" style="font-size:22px;font-weight:700;margin-top:4px;">${state.redTeamItems.length} / ${state.tradeOffs.length}</div>
+            </div>
+            <div class="studio-card">
+              <div class="mono" style="font-size:11px;color:var(--ink-secondary);">EJ VERIFIERAD FORSKNING</div>
+              <div class="mono" style="font-size:22px;font-weight:700;color:#d97706;margin-top:4px;">${unverifiedRes}</div>
+            </div>
+            <div class="studio-card">
+              <div class="mono" style="font-size:11px;color:var(--ink-secondary);">EXP. ATT JUSTERA/SKROTA</div>
+              <div class="mono" style="font-size:22px;font-weight:700;margin-top:4px;">${nonKeepExp}</div>
+            </div>
+          </div>
+
+          <div class="studio-card stack" style="gap:12px;">
+            <div class="between">
+              <h2 style="font-size:20px;">Side-by-Side Multi-Item Comparator (upp till 3 poster)</h2>
+              <div class="row-gap">
+                ${[
+                  ['ideas', 'Ideas / Idéer'],
+                  ['milestones', 'Builds / Milstolpar'],
+                  ['research', 'Research / Forskning']
+                ].map(([k, lbl]) => `
+                  <button
+                    type="button"
+                    onclick="state.compare.category='${k}';state.compare.selectedIds=[];saveStateOnly();render();"
+                    class="tactile-btn ${cat === k ? 'btn-teal' : ''}"
+                    style="padding:5px 11px;font-size:12px;"
+                  >
+                    ${lbl}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="row-gap">
+              ${pool.map((p) => {
+                const sel = state.compare.selectedIds.includes(p.id);
+                return `
+                  <button
+                    type="button"
+                    onclick="toggleCompareSelection('${p.id}')"
+                    class="tactile-btn ${sel ? 'btn-teal' : ''}"
+                    style="padding:5px 10px;font-size:11.5px;"
+                  >
+                    ${sel ? '✓ ' : '+ '}${escapeHtml(p.title)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="grid-3">
+              ${selectedItems.length ? selectedItems.map((item) => `
+                <div class="studio-subtle stack" style="gap:6px;font-size:12.5px;">
+                  <div class="between">
+                    <span class="pill mono" style="font-weight:700;">${escapeHtml(item.status)}</span>
+                    <span class="mono" style="font-size:11px;color:#0d9488;font-weight:700;">${escapeHtml(item.effort)}</span>
+                  </div>
+                  <h3 style="font-size:16px;margin:0;">${escapeHtml(item.title)}</h3>
+                  <div><strong>Upside:</strong> ${escapeHtml(item.upside)}</div>
+                  <div style="color:var(--ink-secondary);"><strong>Risk:</strong> ${escapeHtml(item.risk)}</div>
+                  <div class="mono" style="font-size:11.5px;">${escapeHtml(item.forecastActual)}</div>
+                  <div class="mono" style="font-size:11px;color:var(--ink-secondary);">${escapeHtml(item.linked)}</div>
+                </div>
+              `).join('') : `
+                <div class="studio-subtle" style="grid-column:1/-1;text-align:center;color:var(--ink-secondary);">
+                  Välj upp till 3 poster ovan för sida-vid-sida-jämförelse.
+                </div>
+              `}
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="studio-card stack" style="gap:8px;">
+              <h3 style="font-size:17px;margin:0;">Plain-Text Summary (.TXT)</h3>
+              <pre class="studio-subtle mono" style="font-size:11.5px;white-space:pre-wrap;margin:0;line-height:1.5;">${escapeHtml(generatePlainTextSummary())}</pre>
+            </div>
+            <div class="studio-card stack" style="gap:8px;">
+              <h3 style="font-size:17px;margin:0;">Markdown Report (.MD)</h3>
+              <pre class="studio-subtle mono" style="font-size:11.5px;white-space:pre-wrap;max-height:240px;overflow-y:auto;margin:0;line-height:1.5;">${escapeHtml(generateMarkdownReport())}</pre>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER & EVENT WIRING
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      let tabHtml = '';
+      if (state.activeMode === 'ideate') tabHtml = renderIdeateTab();
+      else if (state.activeMode === 'think') tabHtml = renderThinkTab();
+      else if (state.activeMode === 'build') tabHtml = renderBuildTab();
+      else if (state.activeMode === 'research') tabHtml = renderResearchTab();
+      else if (state.activeMode === 'develop') tabHtml = renderDevelopTab();
+      else if (state.activeMode === 'compare') tabHtml = renderCompareTab();
+      else tabHtml = renderIdeateTab();
+
+      root.innerHTML = `<div class="container-omega">${renderTopChrome()}<main>${tabHtml}</main></div>`;
+      wireTabForms();
+    }
+
+    function wireTabForms() {
+      const ideateForm = document.getElementById('ideate-create-form');
+      if (ideateForm) {
+        ideateForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          createIdeaCard({
+            title: document.getElementById('id-title')?.value,
+            tag: document.getElementById('id-tag')?.value,
+            status: document.getElementById('id-status')?.value,
+            domain: document.getElementById('rx-domain')?.value,
+            constraint: document.getElementById('rx-constraint')?.value,
+            audience: document.getElementById('rx-audience')?.value,
+            mechanic: document.getElementById('rx-mechanic')?.value,
+            energy: document.getElementById('id-energy')?.value,
+            impact: document.getElementById('id-impact')?.value,
+            novelty: document.getElementById('id-novelty')?.value,
+            effort: document.getElementById('id-effort')?.value,
+            thought: document.getElementById('id-thought')?.value
+          });
+        });
+      }
+
+      const graphForm = document.getElementById('graph-add-form');
+      if (graphForm) {
+        graphForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addGraphNode(document.getElementById('gn-text')?.value, document.getElementById('gn-type')?.value);
+        });
+      }
+
+      const stage = document.getElementById('omega-mind-stage');
+      if (stage) {
+        stage.addEventListener('pointerdown', (e) => {
+          const linkBtn = e.target.closest('[data-glink-id]');
+          if (linkBtn) {
+            e.stopPropagation();
+            handleGraphLinkClick(linkBtn.getAttribute('data-glink-id'));
+            return;
+          }
+
+          const nodeEl = e.target.closest('[data-gnode-id]');
+          if (nodeEl) {
+            const nid = nodeEl.getAttribute('data-gnode-id');
+            const nodeObj = state.mind.nodes.find((n) => n.id === nid);
+            if (!nodeObj) return;
+            pushUndo();
+            state.mind.selectedNodeId = nid;
+            uiState.draggingNodeId = nid;
+            uiState.dragOffsetX = e.clientX - (nodeObj.x * state.mind.zoom + state.mind.panX);
+            uiState.dragOffsetY = e.clientY - (nodeObj.y * state.mind.zoom + state.mind.panY);
+            render();
+            return;
+          }
+
+          uiState.panningStage = true;
+          uiState.panStartX = e.clientX;
+          uiState.panStartY = e.clientY;
+          uiState.panOriginX = state.mind.panX;
+          uiState.panOriginY = state.mind.panY;
+        });
+      }
+
+      const optForm = document.getElementById('matrix-add-opt-form');
+      if (optForm) {
+        optForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('mo-name')?.value || '').trim();
+          const notes = (document.getElementById('mo-notes')?.value || '').trim();
+          if (!name) {
+            showToast('Skriv namn på alternativet.', 'warn');
+            return;
+          }
+          pushUndo();
+      const redTeam5WhysForm = document.getElementById('redteam-5whys-form');
+      if (redTeam5WhysForm) {
+        redTeam5WhysForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addRedTeamNodeLinked({
+            nodeId: document.getElementById('rt5-node')?.value,
+            counterargument: document.getElementById('rt5-arg')?.value,
+            blindSpot: document.getElementById('rt5-blind')?.value,
+            why1: document.getElementById('rt5-w1')?.value,
+            why2: document.getElementById('rt5-w2')?.value,
+            why3: document.getElementById('rt5-w3')?.value,
+            likelihood: document.getElementById('rt5-lik')?.value,
+            impact: document.getElementById('rt5-imp')?.value,
+            mitigationText: document.getElementById('rt5-mit')?.value
+          });
+        });
+      }
+
+      const paretoAddForm = document.getElementById('pareto-add-form');
+      if (paretoAddForm) {
+        paretoAddForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const label = (document.getElementById('pa-label')?.value || '').trim();
+          if (!label) {
+            showToast(state.lang === 'en' ? 'Enter a candidate name.' : 'Skriv namn på alternativet.', 'warn');
+            return;
+          }
+          const imp = Math.min(5, Math.max(1, Number(document.getElementById('pa-imp')?.value) || 3.5));
+          const eff = Math.min(5, Math.max(1, Number(document.getElementById('pa-eff')?.value) || 2.5));
+          const spd = Math.min(5, Math.max(1, Number(document.getElementById('pa-spd')?.value) || 3.5));
+          const rsk = Math.min(5, Math.max(1, Number(document.getElementById('pa-rsk')?.value) || 2.5));
+          pushUndo();
+          state.pareto.candidates.push({
+            id: uid('p'),
+            label,
+            impact: imp,
+            effort: eff,
+            speed: spd,
+            risk: rsk,
+            novelty: 3.5
+          });
+          updateAndRender(state.lang === 'en' ? 'Pareto candidate added!' : 'Pareto-alternativ tillagt!', 'success');
+        });
+      }
+
+      const tradeOffForm = document.getElementById('tradeoff-create-form');
+      if (tradeOffForm) {
+        tradeOffForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addTradeOffItem({
+            goalA: document.getElementById('tof-a')?.value,
+            goalB: document.getElementById('tof-b')?.value,
+            scoreA: document.getElementById('tof-sa')?.value,
+            scoreB: document.getElementById('tof-sb')?.value,
+            compromiseRule: document.getElementById('tof-rule')?.value
+          });
+        });
+      }
+
+      const msForm = document.getElementById('milestone-create-form');
+      if (msForm) {
+        msForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addMilestoneItem({
+            title: document.getElementById('ms-title')?.value,
+            project: document.getElementById('ms-project')?.value,
+            status: document.getElementById('ms-status')?.value,
+            metricName: document.getElementById('ms-metric')?.value,
+            baselineVal: document.getElementById('ms-base')?.value,
+            currentVal: document.getElementById('ms-curr')?.value,
+            targetVal: document.getElementById('ms-targ')?.value,
+            forecastVal: document.getElementById('ms-fore')?.value,
+            actualVal: document.getElementById('ms-act')?.value,
+            unit: document.getElementById('ms-unit')?.value,
+            friction: document.getElementById('ms-fric')?.value,
+            blockerNote: document.getElementById('ms-block')?.value,
+            shippedProof: document.getElementById('ms-proof')?.value
+          });
+        });
+      }
+
+      const resForm = document.getElementById('research-create-form');
+      if (resForm) {
+        resForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addResearchCard({
+            title: document.getElementById('rs-title')?.value,
+            hypothesis: document.getElementById('rs-hyp')?.value,
+            method: document.getElementById('rs-method')?.value,
+            finding: document.getElementById('rs-finding')?.value,
+            confidence: document.getElementById('rs-conf')?.value,
+            strength: document.getElementById('rs-str')?.value,
+            feasibility: document.getElementById('rs-feas')?.value,
+            riskCost: document.getElementById('rs-rc')?.value,
+            status: 'In Review / Granskas',
+            sourceRef: document.getElementById('rs-source')?.value,
+            quote: document.getElementById('rs-quote')?.value,
+            openQuestions: document.getElementById('rs-openq')?.value,
+            tagsText: document.getElementById('rs-tags')?.value,
+            linkedIdea: document.getElementById('rs-linked')?.value
+          });
+        });
+      }
+
+      const expForm = document.getElementById('exp-create-form');
+      if (expForm) {
+        expForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addExperimentItem({
+            name: document.getElementById('ex-name')?.value,
+            hypothesis: document.getElementById('ex-hyp')?.value,
+            variableChanged: document.getElementById('ex-var')?.value,
+            baselineMetric: document.getElementById('ex-base')?.value,
+            resultMetric: document.getElementById('ex-res')?.value,
+            unit: document.getElementById('ex-unit')?.value,
+            decision: document.getElementById('ex-dec')?.value,
+            openQuestion: document.getElementById('ex-openq')?.value,
+            notes: document.getElementById('ex-notes')?.value
+          });
+        });
+      }
+
+      const habForm = document.getElementById('habit-create-form');
+      if (habForm) {
+        habForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addHabitMetric(
+            document.getElementById('hb-name')?.value,
+            document.getElementById('hb-cad')?.value,
+            document.getElementById('hb-unit')?.value,
+            document.getElementById('hb-target')?.value,
+            document.getElementById('hb-wbase')?.value
+          );
+        });
+      }
+
+      const retroForm = document.getElementById('retro-create-form');
+      if (retroForm) {
+        retroForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addRetroItem({
+            keep: document.getElementById('rt-keep')?.value,
+            drop: document.getElementById('rt-drop')?.value,
+            tryItem: document.getElementById('rt-try')?.value,
+            surprises: document.getElementById('rt-surp')?.value,
+            nextExperiment: document.getElementById('rt-next')?.value
+          });
+        });
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (uiState.draggingNodeId) {
+        const nodeObj = state.mind.nodes.find((n) => n.id === uiState.draggingNodeId);
+        if (!nodeObj) return;
+        nodeObj.x = Math.round((e.clientX - uiState.dragOffsetX - state.mind.panX) / state.mind.zoom);
+        nodeObj.y = Math.round((e.clientY - uiState.dragOffsetY - state.mind.panY) / state.mind.zoom);
+        render();
+      } else if (uiState.panningStage) {
+        state.mind.panX = Math.round(uiState.panOriginX + (e.clientX - uiState.panStartX));
+        state.mind.panY = Math.round(uiState.panOriginY + (e.clientY - uiState.panStartY));
+        render();
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (uiState.draggingNodeId || uiState.panningStage) {
+        uiState.draggingNodeId = null;
+        uiState.panningStage = false;
+        saveStateOnly();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable) {
+        return;
+      }
+      const modeHit = MODES.find((m) => m.key === e.key);
+      if (modeHit) {
+        e.preventDefault();
+        switchMode(modeHit.id);
+      }
+    });
+
+    render();
+  </script>
 </body>
 </html>
